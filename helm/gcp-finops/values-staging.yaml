@@ -1,0 +1,29 @@
+# Staging: production-like topology, no autoscaling or disruption budget.
+replicaCount: 2
+
+image:
+  tag: staging
+
+ingress:
+  enabled: true
+  annotations:
+    kubernetes.io/ingress.class: gce
+  hosts:
+    - host: finops-staging.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi
+
+autoscaling:
+  enabled: false
+
+pdb:
+  enabled: false

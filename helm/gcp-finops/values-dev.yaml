@@ -1,0 +1,32 @@
+# Development environment: cheapest footprint, single replica.
+replicaCount: 1
+
+image:
+  tag: dev
+
+ingress:
+  enabled: true
+  annotations:
+    kubernetes.io/ingress.class: gce
+  hosts:
+    - host: finops-dev.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 384Mi
+  limits:
+    cpu: 500m
+    memory: 768Mi
+
+autoscaling:
+  enabled: false
+
+pdb:
+  enabled: false
+
+topologySpread:
+  enabled: false

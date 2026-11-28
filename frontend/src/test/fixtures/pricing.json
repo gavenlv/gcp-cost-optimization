@@ -1,0 +1,197 @@
+{
+    "currency":  "EUR",
+    "asOf":  "2026-11-01",
+    "disclaimer":  "Indicative list prices for planning, excluding VAT, negotiated discounts and free-tier allowances. Always reconcile against the live Cloud Billing SKU catalogue before booking commitments.",
+    "regions":  [
+                    {
+                        "id":  "eu-west2",
+                        "name":  "London",
+                        "role":  "Primary",
+                        "description":  "All production traffic terminates here. Highest list price of the two regions but the lowest latency for our UK and EU-West customer base."
+                    },
+                    {
+                        "id":  "eu-west1",
+                        "name":  "Belgium",
+                        "role":  "DR / backup",
+                        "description":  "Warm standby, database replicas and backup buckets only. Roughly 5% cheaper than London, but not a latency substitute for primary traffic."
+                    }
+                ],
+    "models":  [
+                   {
+                       "id":  "on-demand",
+                       "name":  "On-demand",
+                       "summary":  "Pay list price per second or per request with no upfront commitment.",
+                       "bestFor":  "Spiky, unpredictable or short-lived workloads; new services before demand is proven.",
+                       "caveat":  "Highest unit price. Sustained-use discounts apply automatically to some Compute Engine usage."
+                   },
+                   {
+                       "id":  "sustained",
+                       "name":  "Sustained use",
+                       "summary":  "Automatic discounts when a Compute Engine instance runs for more than 25% of the month, tiering up to 30%.",
+                       "bestFor":  "Long-running VMs where commitments are not yet justified.",
+                       "caveat":  "Applies only to Compute Engine; does not stack with committed-use discounts."
+                   },
+                   {
+                       "id":  "commit-1y",
+                       "name":  "Committed use â 1 year",
+                       "summary":  "Commit to a baseline of vCPU, memory, slots or nodes for 12 months; typically 37% off Compute Engine and 20â37% off databases.",
+                       "bestFor":  "Steady production baselines with at least 90 days of stable utilisation.",
+                       "caveat":  "12-month lock-in. Commit only the floor, never the seasonal peak."
+                   }
+               ],
+    "services":  [
+                     {
+                         "service":  "Compute Engine",
+                         "category":  "Compute",
+                         "billingModel":  "Per second, 1-minute minimum. Machine family Ã region determines the rate.",
+                         "commitment":  "Resource-based CUDs: 1-year 37%, 3-year 55%. Sustained-use discounts are automatic for on-demand VMs.",
+                         "rates":  [
+                                       {
+                                           "sku":  "N2 vCPU",
+                                           "unit":  "vCPU-hour",
+                                           "euWest2":  0.0381,
+                                           "euWest1":  0.0356,
+                                           "notes":  "Balanced Intel/AMD; default for checkout"
+                                       },
+                                       {
+                                           "sku":  "N2 memory",
+                                           "unit":  "GB-hour",
+                                           "euWest2":  0.0051,
+                                           "euWest1":  0.0048,
+                                           "notes":  ""
+                                       },
+                                       {
+                                           "sku":  "E2 vCPU",
+                                           "unit":  "vCPU-hour",
+                                           "euWest2":  0.0214,
+                                           "euWest1":  0.02,
+                                           "notes":  "Shared-core friendly; staging and dev"
+                                       },
+                                       {
+                                           "sku":  "E2 memory",
+                                           "unit":  "GB-hour",
+                                           "euWest2":  0.0028,
+                                           "euWest1":  0.0027,
+                                           "notes":  ""
+                                       },
+                                       {
+                                           "sku":  "C3 vCPU",
+                                           "unit":  "vCPU-hour",
+                                           "euWest2":  0.0415,
+                                           "euWest1":  0.039,
+                                           "notes":  "Compute-optimised; payments"
+                                       },
+                                       {
+                                           "sku":  "A2 A100 GPU",
+                                           "unit":  "GPU-hour",
+                                           "euWest2":  2.48,
+                                           "euWest1":  2.32,
+                                           "notes":  "Training; Spot is roughly 70% cheaper"
+                                       },
+                                       {
+                                           "sku":  "Balanced PD",
+                                           "unit":  "GB-month",
+                                           "euWest2":  0.085,
+                                           "euWest1":  0.08,
+                                           "notes":  ""
+                                       },
+                                       {
+                                           "sku":  "SSD PD",
+                                           "unit":  "GB-month",
+                                           "euWest2":  0.157,
+                                           "euWest1":  0.148,
+                                           "notes":  ""
+                                       },
+                                       {
+                                           "sku":  "Snapshot storage",
+                                           "unit":  "GB-month",
+                                           "euWest2":  0.022,
+                                           "euWest1":  0.021,
+                                           "notes":  "Delete beyond the compliance window"
+                                       }
+                                   ],
+                         "optimizations":  [
+                                               "Right-size instances below 18% CPU",
+                                               "Commit the steady-state floor",
+                                               "Use Spot for batch and CI",
+                                               "Delete unattached persistent disks"
+                                           ]
+                     },
+                     {
+                         "service":  "Kubernetes Engine",
+                         "category":  "Containers",
+                         "billingModel":  "Cluster management fee per cluster plus worker node compute. Autopilot bills per pod.",
+                         "commitment":  "GKE committed-use discounts: 1-year 37%, 3-year 55% on Autopilot and node fees.",
+                         "rates":  [
+                                       {
+                                           "sku":  "Cluster management",
+                                           "unit":  "hour",
+                                           "euWest2":  0.0888,
+                                           "euWest1":  0.0832,
+                                           "notes":  "One zonal cluster free per billing account"
+                                       },
+                                       {
+                                           "sku":  "Autopilot vCPU",
+                                           "unit":  "vCPU-hour",
+                                           "euWest2":  0.0381,
+                                           "euWest1":  0.0356,
+                                           "notes":  "Includes node management"
+                                       },
+                                       {
+                                           "sku":  "Autopilot memory",
+                                           "unit":  "GB-hour",
+                                           "euWest2":  0.0042,
+                                           "euWest1":  0.0039,
+                                           "notes":  ""
+                                       },
+                                       {
+                                           "sku":  "E2 worker vCPU",
+                                           "unit":  "vCPU-hour",
+                                           "euWest2":  0.0214,
+                                           "euWest1":  0.02,
+                                           "notes":  "Self-managed node pool"
+                                       }
+                                   ],
+                         "optimizations":  [
+                                               "One free zonal cluster per billing account",
+                                               "Bin-pack / enable autopilot",
+                                               "Turn off dev clusters at night",
+                                               "Use committed capacity for the node baseline"
+                                           ]
+                     },
+                     {
+                         "service":  "Cloud Run",
+                         "category":  "Serverless",
+                         "billingModel":  "Per 100 ms of vCPU and memory while a request is handled, plus per-million requests.",
+                         "commitment":  "No long-term commitment; request-based only.",
+                         "rates":  [
+                                       {
+                                           "sku":  "vCPU",
+                                           "unit":  "vCPU-second",
+                                           "euWest2":  2.22E-05,
+                                           "euWest1":  2.08E-05,
+                                           "notes":  "Billed per 100 ms"
+                                       },
+                                       {
+                                           "sku":  "Memory",
+                                           "unit":  "GB-second",
+                                           "euWest2":  2.5E-06,
+                                           "euWest1":  2.3E-06,
+                                           "notes":  ""
+                                       },
+                                       {
+                                           "sku":  "Requests",
+                                           "unit":  "million requests",
+                                           "euWest2":  0.36,
+                                           "euWest1":  0.34,
+                                           "notes":  "First 2 million free per month"
+                                       }
+                                   ],
+                         "optimizations":  [
+                                               "Set minimum instances to zero outside peak",
+                                               "Right-size CPU/memory per service",
+                                               "Keep concurrency high to reduce instance count"
+                                           ]
+                     }
+                 ]
+}

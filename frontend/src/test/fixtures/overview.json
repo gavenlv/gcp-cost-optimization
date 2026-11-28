@@ -1,0 +1,321 @@
+{
+    "from":  "2026-11-01",
+    "to":  "2026-11-28",
+    "kpis":  {
+                 "totalCost":  99465.32,
+                 "previousCost":  90878.56,
+                 "changePct":  9.45,
+                 "avgDaily":  3552.33,
+                 "monthToDate":  99465.32,
+                 "projectedMonthEnd":  106569.99,
+                 "scopedMonthlyBudget":  97300.0,
+                 "budgetUtilizationPct":  109.53,
+                 "savingsPotential":  20750.66,
+                 "openRecommendations":  68,
+                 "idleResources":  19,
+                 "committedCoveragePct":  13.45,
+                 "anomalyCount":  3,
+                 "days":  28
+             },
+    "trend":  [
+                  {
+                      "date":  "2026-11-01",
+                      "cost":  2874.92,
+                      "budget":  3243.33
+                  },
+                  {
+                      "date":  "2026-11-02",
+                      "cost":  3676.23,
+                      "budget":  3243.33
+                  },
+                  {
+                      "date":  "2026-11-03",
+                      "cost":  3674.35,
+                      "budget":  3243.33
+                  },
+                  {
+                      "date":  "2026-11-04",
+                      "cost":  3728.72,
+                      "budget":  3243.33
+                  },
+                  {
+                      "date":  "2026-11-05",
+                      "cost":  3936.78,
+                      "budget":  3243.33
+                  }
+              ],
+    "byService":  [
+                      {
+                          "key":  "Compute Engine",
+                          "label":  "Compute Engine",
+                          "cost":  21502.45,
+                          "share":  21.62,
+                          "changePct":  11.16
+                      },
+                      {
+                          "key":  "BigQuery",
+                          "label":  "BigQuery",
+                          "cost":  19622.97,
+                          "share":  19.73,
+                          "changePct":  1.57
+                      },
+                      {
+                          "key":  "Cloud Storage",
+                          "label":  "Cloud Storage",
+                          "cost":  9801.86,
+                          "share":  9.85,
+                          "changePct":  20.18
+                      }
+                  ],
+    "byEnvironment":  [
+                          {
+                              "key":  "production",
+                              "label":  "Production",
+                              "cost":  79806.14,
+                              "share":  80.24,
+                              "changePct":  9.71
+                          },
+                          {
+                              "key":  "staging",
+                              "label":  "Staging",
+                              "cost":  10304.73,
+                              "share":  10.36,
+                              "changePct":  8.04
+                          },
+                          {
+                              "key":  "development",
+                              "label":  "Development",
+                              "cost":  6458.23,
+                              "share":  6.49,
+                              "changePct":  8.58
+                          }
+                      ],
+    "byProject":  [
+                      {
+                          "key":  "ecom-prod-data",
+                          "label":  "Commerce Data Platform",
+                          "cost":  32201.66,
+                          "share":  32.37,
+                          "changePct":  5.68
+                      },
+                      {
+                          "key":  "ecom-prod-ml",
+                          "label":  "ML \u0026 Personalisation",
+                          "cost":  18852.16,
+                          "share":  18.95,
+                          "changePct":  12.02
+                      },
+                      {
+                          "key":  "ecom-prod-core",
+                          "label":  "Commerce Core Platform",
+                          "cost":  17326.68,
+                          "share":  17.42,
+                          "changePct":  15.44
+                      }
+                  ],
+    "byRegion":  [
+                     {
+                         "key":  "eu-west2",
+                         "label":  "eu-west2 Â· London",
+                         "cost":  65245.92,
+                         "share":  65.6,
+                         "changePct":  11.19
+                     },
+                     {
+                         "key":  "EU",
+                         "label":  "EU multi-region",
+                         "cost":  26049.23,
+                         "share":  26.19,
+                         "changePct":  5.29
+                     },
+                     {
+                         "key":  "eu-west1",
+                         "label":  "eu-west1 Â· Belgium",
+                         "cost":  4666.76,
+                         "share":  4.69,
+                         "changePct":  9.8
+                     }
+                 ],
+    "byPricingModel":  [
+                           {
+                               "key":  "on-demand",
+                               "label":  "On-demand",
+                               "cost":  87574.87,
+                               "share":  88.05,
+                               "changePct":  9.8
+                           },
+                           {
+                               "key":  "commit-1y",
+                               "label":  "Committed Â· 1 year",
+                               "cost":  4014.51,
+                               "share":  4.04,
+                               "changePct":  10.42
+                           },
+                           {
+                               "key":  "autopilot",
+                               "label":  "GKE Autopilot",
+                               "cost":  3531.51,
+                               "share":  3.55,
+                               "changePct":  9.3
+                           }
+                       ],
+    "byUsecase":  [
+                      {
+                          "key":  "analytics",
+                          "label":  "Analytics",
+                          "cost":  17751.74,
+                          "share":  17.85,
+                          "changePct":  4.02
+                      },
+                      {
+                          "key":  "recommendations",
+                          "label":  "Recommendations",
+                          "cost":  13947.89,
+                          "share":  14.02,
+                          "changePct":  12.66
+                      },
+                      {
+                          "key":  "storefront",
+                          "label":  "Storefront",
+                          "cost":  10506.5,
+                          "share":  10.56,
+                          "changePct":  18.68
+                      }
+                  ],
+    "monthlyTrend":  [
+                         {
+                             "period":  "2026-09",
+                             "cost":  92129.89
+                         },
+                         {
+                             "period":  "2026-10",
+                             "cost":  100312.37
+                         },
+                         {
+                             "period":  "2026-11",
+                             "cost":  99465.32
+                         }
+                     ],
+    "anomalies":  [
+                      {
+                          "id":  "ecom-prod-ml-compute-engine-2026-11-20",
+                          "date":  "2026-11-20",
+                          "projectId":  "ecom-prod-ml",
+                          "projectName":  "ML \u0026 Personalisation",
+                          "environment":  "production",
+                          "service":  "Compute Engine",
+                          "expected":  202.67,
+                          "actual":  571.9,
+                          "delta":  369.23,
+                          "deltaPct":  182.19,
+                          "severity":  "low",
+                          "likelyCause":  "Autoscaler overshoot or orphaned workload"
+                      },
+                      {
+                          "id":  "ecom-prod-core-cloud-storage-2026-11-18",
+                          "date":  "2026-11-18",
+                          "projectId":  "ecom-prod-core",
+                          "projectName":  "Commerce Core Platform",
+                          "environment":  "production",
+                          "service":  "Cloud Storage",
+                          "expected":  114.69,
+                          "actual":  719.27,
+                          "delta":  604.59,
+                          "deltaPct":  527.17,
+                          "severity":  "medium",
+                          "likelyCause":  "Storage operations or egress spike â lifecycle or crawler job"
+                      }
+                  ],
+    "recommendations":  [
+                            {
+                                "id":  "rec-gpu-trainer-02",
+                                "ruleId":  "idle-vm",
+                                "title":  "Stop idle instance gpu-trainer-02",
+                                "description":  "GPU instance idle for 14 days (CPU 8%, no jobs). Stop or delete â training jobs have moved to the pipeline Estimated saving: â¬1665 per month.",
+                                "category":  "Idle resources",
+                                "service":  "Compute Engine",
+                                "projectId":  "ecom-prod-ml",
+                                "projectName":  "ML \u0026 Personalisation",
+                                "environment":  "production",
+                                "region":  "eu-west2",
+                                "resourceName":  "gpu-trainer-02",
+                                "monthlyCost":  1850.0,
+                                "monthlySavings":  1665.0,
+                                "effort":  "low",
+                                "risk":  "low",
+                                "confidence":  0.94,
+                                "status":  "open",
+                                "action":  "Stop or delete â training jobs have moved to the pipeline",
+                                "evidence":  [
+                                                 {
+                                                     "label":  "Environment",
+                                                     "value":  "production"
+                                                 },
+                                                 {
+                                                     "label":  "Region / zone",
+                                                     "value":  "eu-west2-b"
+                                                 },
+                                                 {
+                                                     "label":  "Average CPU (14d)",
+                                                     "value":  "8%"
+                                                 },
+                                                 {
+                                                     "label":  "Memory utilisation",
+                                                     "value":  "12%"
+                                                 },
+                                                 {
+                                                     "label":  "Monthly cost",
+                                                     "value":  "â¬1850"
+                                                 },
+                                                 {
+                                                     "label":  "Configuration",
+                                                     "value":  "a2-highgpu-1g"
+                                                 },
+                                                 {
+                                                     "label":  "Confidence",
+                                                     "value":  "94%"
+                                                 }
+                                             ],
+                                "detectedAt":  "2026-11-24"
+                            },
+                            {
+                                "id":  "rec-cdn-origin",
+                                "ruleId":  "networking",
+                                "title":  "Serve product media from edge cache",
+                                "description":  "Origin egress from eu-west2 for product media is billed at premium tier rates while cache hit ratio sits at 61%. Extending TTL and pre-warming the catalogue cut origin fetches without changing perceived latency.",
+                                "category":  "Networking",
+                                "service":  "Cloud CDN",
+                                "projectId":  "ecom-prod-core",
+                                "projectName":  "Commerce Core Platform",
+                                "environment":  "production",
+                                "region":  "eu-west2",
+                                "resourceName":  "lb-frontend",
+                                "monthlyCost":  1900.0,
+                                "monthlySavings":  1200.0,
+                                "effort":  "medium",
+                                "risk":  "low",
+                                "confidence":  0.84,
+                                "status":  "open",
+                                "action":  "Extend cache TTL for immutable media and pre-warm the top 2,000 SKUs",
+                                "evidence":  [
+                                                 {
+                                                     "label":  "Cache hit ratio",
+                                                     "value":  "61% (target 88%)"
+                                                 },
+                                                 {
+                                                     "label":  "Origin egress",
+                                                     "value":  "â¬1,900 / month"
+                                                 },
+                                                 {
+                                                     "label":  "User impact",
+                                                     "value":  "none â cached latency improves"
+                                                 },
+                                                 {
+                                                     "label":  "Implementation",
+                                                     "value":  "CDN policy + cache headers"
+                                                 }
+                                             ],
+                                "detectedAt":  "2026-11-16"
+                            }
+                        ]
+}

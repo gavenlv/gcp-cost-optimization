@@ -1,0 +1,344 @@
+export interface Project {
+  id: string;
+  name: string;
+  environment: string;
+  owner: string;
+  costCenter: string;
+}
+
+export interface DeploymentRegion {
+  id: string;
+  name: string;
+  role: string;
+}
+
+export interface Meta {
+  currency: string;
+  minDate: string;
+  maxDate: string;
+  lineItems: number;
+  projects: Project[];
+  environments: string[];
+  usecases: string[];
+  services: string[];
+  skus: string[];
+  regions: string[];
+  zones: string[];
+  pricingModels: string[];
+  deploymentRegions: DeploymentRegion[];
+  availableMonths: string[];
+}
+
+export interface DataSourceStatus {
+  source: string;
+  configuredSource: string;
+  enabled: boolean;
+  lastRefreshed: string | null;
+  lastAttempt: string | null;
+  lineItems: number;
+  lastError: string | null;
+  durationMs: number;
+  refreshIntervalSeconds: number;
+}
+
+export interface FilterState {
+  from: string;
+  to: string;
+  projects: string[];
+  envs: string[];
+  q: string;
+}
+
+export interface Slice {
+  key: string;
+  label: string;
+  cost: number;
+  share: number;
+  changePct: number;
+}
+
+export interface TrendPoint {
+  date: string;
+  cost: number;
+  budget: number | null;
+}
+
+export interface MonthlyPoint {
+  period: string;
+  cost: number;
+}
+
+export interface Kpi {
+  totalCost: number;
+  previousCost: number;
+  changePct: number;
+  avgDaily: number;
+  monthToDate: number;
+  projectedMonthEnd: number;
+  scopedMonthlyBudget: number;
+  budgetUtilizationPct: number;
+  savingsPotential: number;
+  openRecommendations: number;
+  idleResources: number;
+  committedCoveragePct: number;
+  anomalyCount: number;
+  days: number;
+}
+
+export interface Overview {
+  from: string;
+  to: string;
+  kpis: Kpi;
+  trend: TrendPoint[];
+  byService: Slice[];
+  byEnvironment: Slice[];
+  byProject: Slice[];
+  byRegion: Slice[];
+  byPricingModel: Slice[];
+  byUsecase: Slice[];
+  monthlyTrend: MonthlyPoint[];
+  anomalies: Anomaly[];
+  recommendations: Recommendation[];
+}
+
+export interface SeriesPoint {
+  period: string;
+  cost: number;
+}
+
+export interface SeriesGroup {
+  key: string;
+  label: string;
+  parts: Record<string, string>;
+  total: number;
+  share: number;
+  changePct: number;
+  points: SeriesPoint[];
+}
+
+export interface SeriesResult {
+  granularity: string;
+  periods: string[];
+  groups: SeriesGroup[];
+  grandTotal: number;
+  lineCount: number;
+}
+
+export interface TableRow {
+  key: string;
+  label: string;
+  cost: number;
+  share: number;
+  previousCost: number;
+  changePct: number;
+  avgDaily: number;
+  lineItems: number;
+  spark: number[];
+}
+
+export interface CostRecord {
+  date: string;
+  projectId: string;
+  projectName: string;
+  environment: string;
+  usecase: string;
+  service: string;
+  sku: string;
+  region: string;
+  zone: string;
+  pricingModel: string;
+  usage: number;
+  unit: string;
+  unitPrice: number;
+  grossCost: number;
+  credits: number;
+  cost: number;
+}
+
+export interface RecordsPage {
+  items: CostRecord[];
+  total: number;
+  page: number;
+  size: number;
+  totalCost: number;
+  sort: string;
+}
+
+export interface Evidence {
+  label: string;
+  value: string;
+}
+
+export interface Recommendation {
+  id: string;
+  ruleId: string;
+  title: string;
+  description: string;
+  category: string;
+  service: string;
+  projectId: string;
+  projectName: string;
+  environment: string;
+  region: string;
+  resourceName: string;
+  monthlyCost: number;
+  monthlySavings: number;
+  effort: string;
+  risk: string;
+  confidence: number;
+  status: string;
+  action: string;
+  evidence: Evidence[];
+  detectedAt: string;
+}
+
+export interface CategoryBreakdown {
+  category: string;
+  count: number;
+  monthlySavings: number;
+}
+
+export interface RecommendationSummary {
+  openMonthlySavings: number;
+  acceptedMonthlySavings: number;
+  implementedMonthlySavings: number;
+  annualizedOpenSavings: number;
+  total: number;
+  openCount: number;
+  acceptedCount: number;
+  dismissedCount: number;
+  implementedCount: number;
+  byCategory: CategoryBreakdown[];
+}
+
+export interface RecommendationsResponse {
+  summary: RecommendationSummary;
+  items: Recommendation[];
+}
+
+export interface Resource {
+  id: string;
+  name: string;
+  type: string;
+  projectId: string;
+  projectName: string;
+  environment: string;
+  usecase: string;
+  region: string;
+  zone: string;
+  status: string;
+  cpuPct: number | null;
+  memoryPct: number | null;
+  diskUsedPct: number | null;
+  lastActiveDays: number | null;
+  monthlyCost: number;
+  machineType: string;
+  finding: string;
+  recommendation: string;
+  potentialSavings: number;
+  ruleId: string;
+}
+
+export interface ResourceSummary {
+  total: number;
+  idle: number;
+  underutilised: number;
+  withFindings: number;
+  monthlyCost: number;
+  potentialSavings: number;
+}
+
+export interface ResourcesResponse {
+  summary: ResourceSummary;
+  items: Resource[];
+}
+
+export interface Anomaly {
+  id: string;
+  date: string;
+  projectId: string;
+  projectName: string;
+  environment: string;
+  service: string;
+  expected: number;
+  actual: number;
+  delta: number;
+  deltaPct: number;
+  severity: string;
+  likelyCause: string;
+}
+
+export interface AnomalySummary {
+  total: number;
+  high: number;
+  medium: number;
+  low: number;
+  totalDelta: number;
+}
+
+export interface AnomaliesResponse {
+  items: Anomaly[];
+  summary: AnomalySummary;
+}
+
+export interface Budget {
+  month: string;
+  projectId: string;
+  projectName: string;
+  environment: string;
+  budget: number;
+  actual: number;
+  forecast: number;
+  utilizationPct: number;
+  status: string;
+}
+
+export interface BudgetsResponse {
+  month: string;
+  totalBudget: number;
+  totalActual: number;
+  totalForecast: number;
+  items: Budget[];
+  months: string[];
+}
+
+export interface PricingRate {
+  sku: string;
+  unit: string;
+  euWest2: number;
+  euWest1: number;
+  notes: string;
+}
+
+export interface PricingService {
+  service: string;
+  category: string;
+  billingModel: string;
+  commitment: string;
+  rates: PricingRate[];
+  optimizations: string[];
+}
+
+export interface PricingModel {
+  id: string;
+  name: string;
+  summary: string;
+  bestFor: string;
+  caveat: string;
+}
+
+export interface PricingRegion {
+  id: string;
+  name: string;
+  role: string;
+  description: string;
+}
+
+export interface PricingCatalog {
+  currency: string;
+  asOf: string;
+  disclaimer: string;
+  regions: PricingRegion[];
+  models: PricingModel[];
+  services: PricingService[];
+}

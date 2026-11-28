@@ -1,0 +1,11 @@
+{
+    "source":  "synthetic",
+    "configuredSource":  "synthetic",
+    "enabled":  false,
+    "lastRefreshed":  "2026-11-28T10:42:50.400301100Z",
+    "lastAttempt":  "2026-11-28T10:42:50.400301100Z",
+    "lineItems":  69536,
+    "lastError":  null,
+    "durationMs":  0,
+    "refreshIntervalSeconds":  300
+}

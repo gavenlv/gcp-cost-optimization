@@ -1,0 +1,60 @@
+{
+    "granularity":  "month",
+    "periods":  [
+                    "2026-09",
+                    "2026-10",
+                    "2026-11"
+                ],
+    "groups":  [
+                   {
+                       "key":  "Compute Engine",
+                       "label":  "Compute Engine",
+                       "parts":  {
+                                     "service":  "Compute Engine"
+                                 },
+                       "total":  62882.9,
+                       "share":  21.54,
+                       "changePct":  15.79,
+                       "points":  [
+                                      {
+                                          "period":  "2026-09",
+                                          "cost":  20001.06
+                                      },
+                                      {
+                                          "period":  "2026-10",
+                                          "cost":  21379.39
+                                      },
+                                      {
+                                          "period":  "2026-11",
+                                          "cost":  21502.45
+                                      }
+                                  ]
+                   },
+                   {
+                       "key":  "BigQuery",
+                       "label":  "BigQuery",
+                       "parts":  {
+                                     "service":  "BigQuery"
+                                 },
+                       "total":  59030.2,
+                       "share":  20.22,
+                       "changePct":  17.8,
+                       "points":  [
+                                      {
+                                          "period":  "2026-09",
+                                          "cost":  18248.73
+                                      },
+                                      {
+                                          "period":  "2026-10",
+                                          "cost":  21158.5
+                                      },
+                                      {
+                                          "period":  "2026-11",
+                                          "cost":  19622.97
+                                      }
+                                  ]
+                   }
+               ],
+    "grandTotal":  291907.58,
+    "lineCount":  14596
+}

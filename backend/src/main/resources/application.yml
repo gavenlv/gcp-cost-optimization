@@ -1,0 +1,32 @@
+server:
+  port: 8080
+  compression:
+    enabled: true
+    mime-types: application/json,text/html,text/css,application/javascript,text/csv
+    min-response-size: 1024
+
+spring:
+  application:
+    name: gcp-finops-control-plane
+  web:
+    resources:
+      cache:
+        period: 3600
+
+logging:
+  level:
+    root: INFO
+    io.finops: INFO
+
+finops:
+  billing:
+    # synthetic = bundled deterministic warehouse, bigquery = live Cloud Billing export
+    source: ${FINOPS_BILLING_SOURCE:synthetic}
+    refresh-interval-seconds: ${FINOPS_BILLING_REFRESH_INTERVAL_SECONDS:300}
+    gcp:
+      project-id: ${FINOPS_BILLING_GCP_PROJECT_ID:}
+      dataset: ${FINOPS_BILLING_GCP_DATASET:finops}
+      table: ${FINOPS_BILLING_GCP_TABLE:agg_daily}
+      resource-table: ${FINOPS_BILLING_GCP_RESOURCE_TABLE:resource_snapshot}
+      max-bytes-billed: ${FINOPS_BILLING_GCP_MAX_BYTES_BILLED:500000000}
+      lookback-days: ${FINOPS_BILLING_GCP_LOOKBACK_DAYS:400}

@@ -1,0 +1,121 @@
+# Default values for the GCP FinOps control plane.
+# Every environment overrides a small subset in values-<env>.yaml.
+
+replicaCount: 2
+
+image:
+  repository: europe-west2-docker.pkg.dev/REPLACE_PROJECT/finops/gcp-finops
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  # Defaults to the fullname template when empty.
+  name: ""
+  automount: true
+  annotations: {}
+  # Workload Identity binding (no JSON keys in the cluster):
+  # iam.gke.io/gcp-service-account: finops-api@REPLACE_PROJECT.iam.gserviceaccount.com
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: false
+  capabilities:
+    drop:
+      - ALL
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: false
+  className: gce
+  annotations: {}
+  hosts:
+    - host: finops.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi
+
+# Passed to the JVM through the container args.
+javaOpts:
+  - -XX:MaxRAMPercentage=75
+  - -XX:+ExitOnOutOfMemoryError
+
+probes:
+  startup:
+    enabled: true
+    path: /api/meta
+    periodSeconds: 5
+    failureThreshold: 36
+  readiness:
+    path: /api/meta
+    initialDelaySeconds: 5
+    periodSeconds: 10
+    failureThreshold: 3
+  liveness:
+    path: /api/meta
+    initialDelaySeconds: 30
+    periodSeconds: 20
+    failureThreshold: 3
+
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 65
+  targetMemoryUtilizationPercentage: 80
+
+pdb:
+  enabled: false
+  minAvailable: 1
+
+topologySpread:
+  enabled: true
+  maxSkew: 1
+  topologyKey: topology.kubernetes.io/zone
+  whenUnsatisfiable: ScheduleAnyway
+
+# Extra environment variables, e.g. the live billing pull:
+# - name: FINOPS_BILLING_SOURCE
+#   value: bigquery
+# - name: FINOPS_BILLING_GCP_PROJECT_ID
+#   value: my-platform-project
+# - name: FINOPS_BILLING_GCP_DATASET
+#   value: finops
+# - name: FINOPS_BILLING_REFRESH_INTERVAL_SECONDS
+#   value: "300"
+env: []
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+terminationGracePeriodSeconds: 30
+revisionHistoryLimit: 3

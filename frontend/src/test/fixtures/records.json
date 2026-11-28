@@ -1,0 +1,63 @@
+{
+    "items":  [
+                  {
+                      "date":  "2026-11-23",
+                      "projectId":  "ecom-prod-data",
+                      "projectName":  "Commerce Data Platform",
+                      "environment":  "production",
+                      "usecase":  "analytics",
+                      "service":  "BigQuery",
+                      "sku":  "Analysis (On-demand)",
+                      "region":  "EU",
+                      "zone":  "",
+                      "pricingModel":  "on-demand",
+                      "usage":  85.21,
+                      "unit":  "TiB",
+                      "unitPrice":  5.8,
+                      "grossCost":  494.25,
+                      "credits":  0.0,
+                      "cost":  494.25
+                  },
+                  {
+                      "date":  "2026-11-18",
+                      "projectId":  "ecom-prod-core",
+                      "projectName":  "Commerce Core Platform",
+                      "environment":  "production",
+                      "usecase":  "storefront",
+                      "service":  "Cloud Storage",
+                      "sku":  "Network Egress from EMEA",
+                      "region":  "eu-west2",
+                      "zone":  "",
+                      "pricingModel":  "on-demand",
+                      "usage":  5143.28,
+                      "unit":  "GB",
+                      "unitPrice":  0.09,
+                      "grossCost":  462.89,
+                      "credits":  0.0,
+                      "cost":  462.89
+                  },
+                  {
+                      "date":  "2026-11-26",
+                      "projectId":  "ecom-prod-data",
+                      "projectName":  "Commerce Data Platform",
+                      "environment":  "production",
+                      "usecase":  "analytics",
+                      "service":  "BigQuery",
+                      "sku":  "Analysis (On-demand)",
+                      "region":  "EU",
+                      "zone":  "",
+                      "pricingModel":  "on-demand",
+                      "usage":  71.15,
+                      "unit":  "TiB",
+                      "unitPrice":  5.8,
+                      "grossCost":  412.69,
+                      "credits":  0.0,
+                      "cost":  412.69
+                  }
+              ],
+    "total":  4592,
+    "page":  0,
+    "size":  25,
+    "totalCost":  99465.32,
+    "sort":  "cost-desc"
+}

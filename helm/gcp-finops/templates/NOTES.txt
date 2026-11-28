@@ -1,0 +1,18 @@
+{{ include "gcp-finops.fullname" . }} is deployed.
+
+{{- if .Values.ingress.enabled }}
+{{- range .Values.ingress.hosts }}
+  http{{ if $.Values.ingress.tls }}s{{ end }}://{{ .host }}/
+{{- end }}
+{{- else }}
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "gcp-finops.fullname" . }} 8080:{{ .Values.service.port }}
+  open http://localhost:8080/
+{{- end }}
+
+Health check: /api/meta
+
+If the BigQuery adapter is enabled, confirm Workload Identity is bound:
+  kubectl -n {{ .Release.Namespace }} get sa {{ include "gcp-finops.serviceAccountName" . }} -o yaml
+  {{- with .Values.serviceAccount.annotations }}
+  annotations: {{ toYaml . | nindent 2 }}
+  {{- end }}

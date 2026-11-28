@@ -1,0 +1,48 @@
+# Production: three replicas across zones, autoscaling and a disruption budget.
+replicaCount: 3
+
+image:
+  tag: "1.0.0"
+
+ingress:
+  enabled: true
+  annotations:
+    kubernetes.io/ingress.class: gce
+    # Point this at the ManagedCertificate resource that covers the host below.
+    networking.gke.io/managed-certificates: gcp-finops-prod
+  hosts:
+    - host: finops.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 1Gi
+  limits:
+    cpu: "2"
+    memory: 2Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 65
+  targetMemoryUtilizationPercentage: 80
+
+pdb:
+  enabled: true
+  minAvailable: 2
+
+topologySpread:
+  enabled: true
+  maxSkew: 1
+  topologyKey: topology.kubernetes.io/zone
+  whenUnsatisfiable: ScheduleAnyway
+
+# Workload Identity: set this to the Google service account that owns the
+# BigQuery and Monitoring read roles.
+serviceAccount:
+  annotations:
+    iam.gke.io/gcp-service-account: finops-api@REPLACE_PROJECT.iam.gserviceaccount.com

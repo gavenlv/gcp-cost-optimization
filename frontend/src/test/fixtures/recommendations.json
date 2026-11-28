@@ -1,0 +1,205 @@
+{
+    "summary":  {
+                    "openMonthlySavings":  20750.66,
+                    "acceptedMonthlySavings":  0.0,
+                    "implementedMonthlySavings":  0.0,
+                    "annualizedOpenSavings":  249007.92,
+                    "total":  68,
+                    "openCount":  68,
+                    "acceptedCount":  0,
+                    "dismissedCount":  0,
+                    "implementedCount":  0,
+                    "byCategory":  [
+                                       {
+                                           "category":  "Pricing model",
+                                           "count":  3,
+                                           "monthlySavings":  3298.0
+                                       },
+                                       {
+                                           "category":  "Rightsizing",
+                                           "count":  12,
+                                           "monthlySavings":  2470.2
+                                       },
+                                       {
+                                           "category":  "Idle resources",
+                                           "count":  4,
+                                           "monthlySavings":  2412.96
+                                       },
+                                       {
+                                           "category":  "Storage",
+                                           "count":  18,
+                                           "monthlySavings":  2393.5
+                                       },
+                                       {
+                                           "category":  "Kubernetes",
+                                           "count":  4,
+                                           "monthlySavings":  2362.5
+                                       },
+                                       {
+                                           "category":  "Commitments",
+                                           "count":  3,
+                                           "monthlySavings":  2275.0
+                                       },
+                                       {
+                                           "category":  "Networking",
+                                           "count":  5,
+                                           "monthlySavings":  1941.0
+                                       },
+                                       {
+                                           "category":  "Databases",
+                                           "count":  8,
+                                           "monthlySavings":  1485.5
+                                       },
+                                       {
+                                           "category":  "Scheduling",
+                                           "count":  6,
+                                           "monthlySavings":  988.0
+                                       },
+                                       {
+                                           "category":  "Observability",
+                                           "count":  3,
+                                           "monthlySavings":  570.0
+                                       },
+                                       {
+                                           "category":  "Resilience",
+                                           "count":  2,
+                                           "monthlySavings":  554.0
+                                       }
+                                   ]
+                },
+    "items":  [
+                  {
+                      "id":  "rec-gpu-trainer-02",
+                      "ruleId":  "idle-vm",
+                      "title":  "Stop idle instance gpu-trainer-02",
+                      "description":  "GPU instance idle for 14 days (CPU 8%, no jobs). Stop or delete â training jobs have moved to the pipeline Estimated saving: â¬1665 per month.",
+                      "category":  "Idle resources",
+                      "service":  "Compute Engine",
+                      "projectId":  "ecom-prod-ml",
+                      "projectName":  "ML \u0026 Personalisation",
+                      "environment":  "production",
+                      "region":  "eu-west2",
+                      "resourceName":  "gpu-trainer-02",
+                      "monthlyCost":  1850.0,
+                      "monthlySavings":  1665.0,
+                      "effort":  "low",
+                      "risk":  "low",
+                      "confidence":  0.94,
+                      "status":  "open",
+                      "action":  "Stop or delete â training jobs have moved to the pipeline",
+                      "evidence":  [
+                                       {
+                                           "label":  "Environment",
+                                           "value":  "production"
+                                       },
+                                       {
+                                           "label":  "Region / zone",
+                                           "value":  "eu-west2-b"
+                                       },
+                                       {
+                                           "label":  "Average CPU (14d)",
+                                           "value":  "8%"
+                                       },
+                                       {
+                                           "label":  "Memory utilisation",
+                                           "value":  "12%"
+                                       },
+                                       {
+                                           "label":  "Monthly cost",
+                                           "value":  "â¬1850"
+                                       },
+                                       {
+                                           "label":  "Configuration",
+                                           "value":  "a2-highgpu-1g"
+                                       },
+                                       {
+                                           "label":  "Confidence",
+                                           "value":  "94%"
+                                       }
+                                   ],
+                      "detectedAt":  "2026-11-24"
+                  },
+                  {
+                      "id":  "rec-cdn-origin",
+                      "ruleId":  "networking",
+                      "title":  "Serve product media from edge cache",
+                      "description":  "Origin egress from eu-west2 for product media is billed at premium tier rates while cache hit ratio sits at 61%. Extending TTL and pre-warming the catalogue cut origin fetches without changing perceived latency.",
+                      "category":  "Networking",
+                      "service":  "Cloud CDN",
+                      "projectId":  "ecom-prod-core",
+                      "projectName":  "Commerce Core Platform",
+                      "environment":  "production",
+                      "region":  "eu-west2",
+                      "resourceName":  "lb-frontend",
+                      "monthlyCost":  1900.0,
+                      "monthlySavings":  1200.0,
+                      "effort":  "medium",
+                      "risk":  "low",
+                      "confidence":  0.84,
+                      "status":  "open",
+                      "action":  "Extend cache TTL for immutable media and pre-warm the top 2,000 SKUs",
+                      "evidence":  [
+                                       {
+                                           "label":  "Cache hit ratio",
+                                           "value":  "61% (target 88%)"
+                                       },
+                                       {
+                                           "label":  "Origin egress",
+                                           "value":  "â¬1,900 / month"
+                                       },
+                                       {
+                                           "label":  "User impact",
+                                           "value":  "none â cached latency improves"
+                                       },
+                                       {
+                                           "label":  "Implementation",
+                                           "value":  "CDN policy + cache headers"
+                                       }
+                                   ],
+                      "detectedAt":  "2026-11-16"
+                  },
+                  {
+                      "id":  "rec-bq-analytics-on-demand",
+                      "ruleId":  "pricing-model",
+                      "title":  "Move bq-analytics-on-demand to a cheaper pricing model",
+                      "description":  "Query spend grew 38% quarter over quarter. Add BI Engine reservations and partition pruning guardrails Estimated saving: â¬1140 per month.",
+                      "category":  "Pricing model",
+                      "service":  "BigQuery",
+                      "projectId":  "ecom-prod-data",
+                      "projectName":  "Commerce Data Platform",
+                      "environment":  "production",
+                      "region":  "EU",
+                      "resourceName":  "bq-analytics-on-demand",
+                      "monthlyCost":  9500.0,
+                      "monthlySavings":  1140.0,
+                      "effort":  "medium",
+                      "risk":  "medium",
+                      "confidence":  0.82,
+                      "status":  "open",
+                      "action":  "Add BI Engine reservations and partition pruning guardrails",
+                      "evidence":  [
+                                       {
+                                           "label":  "Environment",
+                                           "value":  "production"
+                                       },
+                                       {
+                                           "label":  "Region / zone",
+                                           "value":  "EU"
+                                       },
+                                       {
+                                           "label":  "Monthly cost",
+                                           "value":  "â¬9500"
+                                       },
+                                       {
+                                           "label":  "Configuration",
+                                           "value":  "on-demand"
+                                       },
+                                       {
+                                           "label":  "Confidence",
+                                           "value":  "82%"
+                                       }
+                                   ],
+                      "detectedAt":  "2026-11-24"
+                  }
+              ]
+}

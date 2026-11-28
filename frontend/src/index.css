@@ -1,0 +1,100 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #f3f5f8;
+  --color-panel: #ffffff;
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+  --color-faint: #94a3b8;
+  --color-line: #e4e9f0;
+  --color-brand: #1d4ed8;
+  --color-brand-soft: #eef2ff;
+  --color-nav: #0b1220;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans text-[13px] leading-relaxed;
+  }
+
+  ::selection {
+    background: #dbeafe;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator {
+    opacity: 0.45;
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .panel {
+    @apply rounded-xl border border-line bg-panel shadow-[0_1px_2px_rgba(15,23,42,0.04)];
+  }
+
+  .panel-hover {
+    @apply transition-shadow hover:shadow-[0_8px_24px_-12px_rgba(15,23,42,0.18)];
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-brand/30 focus-visible:ring-offset-1;
+  }
+
+  .scroll-area {
+    scrollbar-width: thin;
+  }
+
+  .animate-in {
+    animation: fade-up 220ms ease-out;
+  }
+
+  .animate-drawer {
+    animation: drawer-in 220ms ease-out;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0.6;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

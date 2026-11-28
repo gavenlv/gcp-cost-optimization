@@ -1,0 +1,53 @@
+[
+    {
+        "key":  "Compute Engine",
+        "label":  "Compute Engine",
+        "cost":  21502.45,
+        "share":  21.62,
+        "previousCost":  19342.87,
+        "changePct":  11.16,
+        "avgDaily":  767.94,
+        "lineItems":  1708,
+        "spark":  [
+                      558.46,
+                      5254.65,
+                      5245.34,
+                      5617.53,
+                      4826.47
+                  ]
+    },
+    {
+        "key":  "BigQuery",
+        "label":  "BigQuery",
+        "cost":  19622.97,
+        "share":  19.73,
+        "previousCost":  19319.31,
+        "changePct":  1.57,
+        "avgDaily":  700.82,
+        "lineItems":  336,
+        "spark":  [
+                      621.96,
+                      4776.95,
+                      4894.48,
+                      4875.36,
+                      4454.22
+                  ]
+    },
+    {
+        "key":  "Cloud Storage",
+        "label":  "Cloud Storage",
+        "cost":  9801.86,
+        "share":  9.85,
+        "previousCost":  8156.08,
+        "changePct":  20.18,
+        "avgDaily":  350.07,
+        "lineItems":  308,
+        "spark":  [
+                      290.45,
+                      2424.62,
+                      2224.23,
+                      2822.16,
+                      2040.4
+                  ]
+    }
+]

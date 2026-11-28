@@ -1,0 +1,57 @@
+{
+    "month":  "2026-11",
+    "totalBudget":  97300.0,
+    "totalActual":  99465.32,
+    "totalForecast":  106569.97,
+    "items":  [
+                  {
+                      "month":  "2026-11",
+                      "projectId":  "ecom-prod-core",
+                      "projectName":  "Commerce Core Platform",
+                      "environment":  "production",
+                      "budget":  16300.0,
+                      "actual":  17326.68,
+                      "forecast":  18564.3,
+                      "utilizationPct":  113.89,
+                      "status":  "over"
+                  },
+                  {
+                      "month":  "2026-11",
+                      "projectId":  "ecom-prod-ml",
+                      "projectName":  "ML \u0026 Personalisation",
+                      "environment":  "production",
+                      "budget":  18200.0,
+                      "actual":  18852.16,
+                      "forecast":  20198.74,
+                      "utilizationPct":  110.98,
+                      "status":  "over"
+                  },
+                  {
+                      "month":  "2026-11",
+                      "projectId":  "ecom-staging",
+                      "projectName":  "Staging Environment",
+                      "environment":  "staging",
+                      "budget":  10200.0,
+                      "actual":  10304.73,
+                      "forecast":  11040.78,
+                      "utilizationPct":  108.24,
+                      "status":  "over"
+                  }
+              ],
+    "months":  [
+                   "2026-11",
+                   "2026-10",
+                   "2026-09",
+                   "2026-08",
+                   "2026-07",
+                   "2026-06",
+                   "2026-05",
+                   "2026-04",
+                   "2026-03",
+                   "2026-02",
+                   "2026-01",
+                   "2025-12",
+                   "2025-11",
+                   "2025-10"
+               ]
+}

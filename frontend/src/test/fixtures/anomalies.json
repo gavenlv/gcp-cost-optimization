@@ -1,0 +1,53 @@
+{
+    "items":  [
+                  {
+                      "id":  "ecom-prod-ml-compute-engine-2026-11-20",
+                      "date":  "2026-11-20",
+                      "projectId":  "ecom-prod-ml",
+                      "projectName":  "ML \u0026 Personalisation",
+                      "environment":  "production",
+                      "service":  "Compute Engine",
+                      "expected":  202.67,
+                      "actual":  571.9,
+                      "delta":  369.23,
+                      "deltaPct":  182.19,
+                      "severity":  "low",
+                      "likelyCause":  "Autoscaler overshoot or orphaned workload"
+                  },
+                  {
+                      "id":  "ecom-prod-core-cloud-storage-2026-11-18",
+                      "date":  "2026-11-18",
+                      "projectId":  "ecom-prod-core",
+                      "projectName":  "Commerce Core Platform",
+                      "environment":  "production",
+                      "service":  "Cloud Storage",
+                      "expected":  114.69,
+                      "actual":  719.27,
+                      "delta":  604.59,
+                      "deltaPct":  527.17,
+                      "severity":  "medium",
+                      "likelyCause":  "Storage operations or egress spike â lifecycle or crawler job"
+                  },
+                  {
+                      "id":  "ecom-prod-data-cloud-storage-2026-11-05",
+                      "date":  "2026-11-05",
+                      "projectId":  "ecom-prod-data",
+                      "projectName":  "Commerce Data Platform",
+                      "environment":  "production",
+                      "service":  "Cloud Storage",
+                      "expected":  116.26,
+                      "actual":  346.06,
+                      "delta":  229.8,
+                      "deltaPct":  197.67,
+                      "severity":  "low",
+                      "likelyCause":  "Storage operations or egress spike â lifecycle or crawler job"
+                  }
+              ],
+    "summary":  {
+                    "total":  6,
+                    "high":  1,
+                    "medium":  1,
+                    "low":  4,
+                    "totalDelta":  3197.63
+                }
+}
