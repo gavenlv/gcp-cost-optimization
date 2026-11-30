@@ -294,6 +294,42 @@ export interface ResourceFootprintResponse {
   items: ResourceFootprint[];
 }
 
+export interface ResourceDetail {
+  id: string;
+  name: string;
+  service: string;
+  resourceType: string;
+  projectId: string;
+  projectName: string;
+  environment: string;
+  usecase: string;
+  region: string;
+  zone: string;
+  status: string;
+  machineType: string;
+  vCpu: number | null;
+  memoryGb: number | null;
+  sizeGb: number | null;
+  dailyIngestGb: number | null;
+  retentionDays: number | null;
+  accessPct: number | null;
+  monthlyCost: number;
+  potentialSavings: number;
+  labels: Record<string, string>;
+}
+
+export interface ResourceDetailResponse {
+  service: string;
+  summary: {
+    resources: number;
+    sizeGb: number;
+    monthlyCost: number;
+    vCpu: number;
+  };
+  labels: Record<string, string[]>;
+  items: ResourceDetail[];
+}
+
 export interface Anomaly {
   id: string;
   date: string;

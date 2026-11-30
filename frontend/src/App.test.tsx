@@ -42,6 +42,20 @@ describe('application acceptance', () => {
     expect(screen.getByText('ecom-platform')).toBeInTheDocument();
   });
 
+  it('drills from a service footprint into resource details', async () => {
+    renderAt('/inventory');
+    await screen.findByRole('heading', { level: 1, name: 'Resource inventory' });
+
+    await userEvent.click(await screen.findByTestId('footprint-service-Compute Engine'));
+
+    expect(await screen.findByText('Compute Engine details')).toBeInTheDocument();
+    expect(await screen.findByText('checkout-api-01')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Name wildcard e.g. checkout-*')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByText('checkout-api-01'));
+    expect((await screen.findAllByText('machine-family=n2-standard')).length).toBeGreaterThan(0);
+  });
+
   it('redirects the root route to the overview', async () => {
     renderAt('/');
 

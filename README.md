@@ -185,6 +185,7 @@ To create the export, normalized view, daily aggregate and the optional resource
 | GET | `/api/recommendations` | Backlog + summary; `PATCH /api/recommendations/{id}` updates status |
 | GET | `/api/resources` | Resource inventory findings with filtered summary |
 | GET | `/api/resources/footprint` | Compute Engine, Cloud Storage, Cloud SQL and Cloud Logging size by service and project |
+| GET | `/api/resources/footprint/details` | Resource-level drill-down with project, name wildcard, label and cost filters |
 | GET | `/api/anomalies` | Detected deviations with severity and likely cause |
 | GET | `/api/budgets` | Monthly envelopes, actuals and burn-rate forecast |
 | GET | `/api/pricing` | Pricing models, services, rate cards, regions |

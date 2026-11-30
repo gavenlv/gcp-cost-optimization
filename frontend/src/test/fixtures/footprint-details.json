@@ -1,0 +1,105 @@
+{
+  "service": "Compute Engine",
+  "summary": {
+    "resources": 3,
+    "sizeGb": 6912,
+    "monthlyCost": 1140,
+    "vCpu": 36
+  },
+  "labels": {
+    "cost-center": ["CC-4100"],
+    "env": ["production"],
+    "machine-family": ["n2-standard"],
+    "owner": ["storefront-sre"],
+    "usecase": ["checkout"]
+  },
+  "items": [
+    {
+      "id": "checkout-api-01",
+      "name": "checkout-api-01",
+      "service": "Compute Engine",
+      "resourceType": "VM",
+      "projectId": "ecom-prod-core",
+      "projectName": "Commerce Core Platform",
+      "environment": "production",
+      "usecase": "checkout",
+      "region": "eu-west2",
+      "zone": "eu-west2-a",
+      "status": "RUNNING",
+      "machineType": "n2-standard-16",
+      "vCpu": 16,
+      "memoryGb": 64,
+      "sizeGb": null,
+      "dailyIngestGb": null,
+      "retentionDays": null,
+      "accessPct": null,
+      "monthlyCost": 545,
+      "potentialSavings": 229,
+      "labels": {
+        "env": "production",
+        "usecase": "checkout",
+        "owner": "storefront-sre",
+        "cost-center": "CC-4100",
+        "machine-family": "n2-standard"
+      }
+    },
+    {
+      "id": "checkout-api-02",
+      "name": "checkout-api-02",
+      "service": "Compute Engine",
+      "resourceType": "VM",
+      "projectId": "ecom-prod-core",
+      "projectName": "Commerce Core Platform",
+      "environment": "production",
+      "usecase": "checkout",
+      "region": "eu-west2",
+      "zone": "eu-west2-b",
+      "status": "RUNNING",
+      "machineType": "n2-standard-16",
+      "vCpu": 16,
+      "memoryGb": 64,
+      "sizeGb": null,
+      "dailyIngestGb": null,
+      "retentionDays": null,
+      "accessPct": null,
+      "monthlyCost": 545,
+      "potentialSavings": 229,
+      "labels": {
+        "env": "production",
+        "usecase": "checkout",
+        "owner": "storefront-sre",
+        "cost-center": "CC-4100",
+        "machine-family": "n2-standard"
+      }
+    },
+    {
+      "id": "pd-orphan-01",
+      "name": "pd-orphan-01",
+      "service": "Compute Engine",
+      "resourceType": "DISK",
+      "projectId": "ecom-prod-core",
+      "projectName": "Commerce Core Platform",
+      "environment": "production",
+      "usecase": "checkout",
+      "region": "eu-west2",
+      "zone": "eu-west2-a",
+      "status": "UNATTACHED",
+      "machineType": "pd-balanced 512GB",
+      "vCpu": null,
+      "memoryGb": null,
+      "sizeGb": 512,
+      "dailyIngestGb": null,
+      "retentionDays": null,
+      "accessPct": null,
+      "monthlyCost": 50,
+      "potentialSavings": 50,
+      "labels": {
+        "env": "production",
+        "usecase": "checkout",
+        "owner": "storefront-sre",
+        "cost-center": "CC-4100",
+        "disk-type": "pd-balanced"
+      }
+    }
+  ]
+}

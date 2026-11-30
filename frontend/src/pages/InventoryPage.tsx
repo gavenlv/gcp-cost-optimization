@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
-import { AlertTriangle, Cloud, Database, FileText, HardDrive, Layers } from 'lucide-react';
+import { AlertTriangle, ChevronRight, Cloud, Database, FileText, HardDrive, Layers } from 'lucide-react';
 import { buildParams, useResourceFootprint } from '../lib/api';
 import { useFilters } from '../lib/filters';
 import { environmentLabel, formatStorage, humanize, number, percent } from '../lib/format';
 import type { ResourceFootprint } from '../lib/types';
+import { ServiceDetailPanel } from '../components/ServiceDetailPanel';
 import {
   Badge,
   Card,
@@ -36,6 +37,7 @@ const SERVICE_ACCENTS: Record<string, 'blue' | 'green' | 'violet' | 'amber'> = {
 export default function InventoryPage() {
   const { filter } = useFilters();
   const [service, setService] = useState('all');
+  const [detail, setDetail] = useState<{ service: string; projectId?: string } | null>(null);
 
   const params = buildParams(filter);
   if (service !== 'all') {
@@ -143,7 +145,7 @@ export default function InventoryPage() {
       <Card>
         <CardHeader
           title="Footprint by service"
-          subtitle="Pulled capacity per service, with share of the total footprint"
+          subtitle="Pulled capacity per service. Click a service row to drill into names, labels, zones and cost."
           actions={
             <div className="flex items-center gap-2">
               <Badge tone="slate">{formatStorage(summary?.totalSizeGb ?? 0)} total</Badge>
@@ -177,13 +179,19 @@ export default function InventoryPage() {
                   <th className="px-3 py-2 text-right">vCPU</th>
                   <th className="px-3 py-2 text-right">Log ingest</th>
                   <th className="px-3 py-2 text-right">Projects</th>
+                  <th className="px-2 py-2" />
                 </tr>
               </thead>
               <tbody>
                 {services.map((row) => {
                   const Icon = SERVICE_ICONS[row.service] ?? Layers;
                   return (
-                    <tr key={row.service} className="border-t border-line/70 hover:bg-slate-50/60">
+                    <tr
+                      key={row.service}
+                      data-testid={`footprint-service-${row.service}`}
+                      onClick={() => setDetail({ service: row.service })}
+                      className="cursor-pointer border-t border-line/70 hover:bg-slate-50/60"
+                    >
                       <td className="px-3 py-2.5">
                         <div className="flex items-center gap-2">
                           <span className="grid h-7 w-7 place-items-center rounded-lg bg-slate-100 text-slate-600">
@@ -216,6 +224,9 @@ export default function InventoryPage() {
                       <td className="num px-3 py-2.5 text-right text-[11.5px] text-slate-600">
                         {number(row.projects)}
                       </td>
+                      <td className="px-2 py-2.5 text-right">
+                        <ChevronRight className="h-3.5 w-3.5 text-slate-300" />
+                      </td>
                     </tr>
                   );
                 })}
@@ -225,10 +236,18 @@ export default function InventoryPage() {
         )}
       </Card>
 
+      {detail ? (
+        <ServiceDetailPanel
+          service={detail.service}
+          projectId={detail.projectId}
+          onClose={() => setDetail(null)}
+        />
+      ) : null}
+
       <Card>
         <CardHeader
           title="Footprint by project"
-          subtitle={`${byProject.length} projects · ${number(summary?.resources ?? 0)} tracked resources · ${formatStorage(summary?.totalSizeGb ?? 0)} of provisioned and stored capacity`}
+          subtitle={`${byProject.length} projects · click a service cell to drill into that project's resources`}
         />
         {byProject.length === 0 ? (
           <EmptyState
@@ -263,7 +282,12 @@ export default function InventoryPage() {
                     {SERVICE_ORDER.map((name) => {
                       const row = project.rows.get(name);
                       return (
-                        <td key={name} className="px-3 py-2.5 text-right">
+                        <td
+                          key={name}
+                          onClick={() => setDetail({ service: name, projectId: project.projectId })}
+                          className="cursor-pointer px-3 py-2.5 text-right hover:bg-slate-100/70"
+                          title={`Drill into ${name} for ${project.projectName}`}
+                        >
                           <div className="num text-[11.5px] text-ink">{row ? formatStorage(row.sizeGb) : '—'}</div>
                           <div className="text-[10px] text-faint">
                             {row && row.resourceCount > 0 ? `${number(row.resourceCount)} res` : ''}

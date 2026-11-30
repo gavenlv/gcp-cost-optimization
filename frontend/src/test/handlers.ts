@@ -7,6 +7,7 @@ import records from './fixtures/records.json';
 import recommendations from './fixtures/recommendations.json';
 import resources from './fixtures/resources.json';
 import footprint from './fixtures/footprint.json';
+import footprintDetails from './fixtures/footprint-details.json';
 import anomalies from './fixtures/anomalies.json';
 import budgets from './fixtures/budgets.json';
 import pricing from './fixtures/pricing.json';
@@ -27,6 +28,7 @@ export const handlers = [
   }),
   http.get(`${API}/resources`, () => HttpResponse.json(resources)),
   http.get(`${API}/resources/footprint`, () => HttpResponse.json(footprint)),
+  http.get(`${API}/resources/footprint/details`, () => HttpResponse.json(footprintDetails)),
   http.get(`${API}/anomalies`, () => HttpResponse.json(anomalies)),
   http.get(`${API}/budgets`, () => HttpResponse.json(budgets)),
   http.get(`${API}/pricing`, () => HttpResponse.json(pricing)),

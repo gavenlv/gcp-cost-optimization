@@ -246,6 +246,13 @@ Compute vCPU is the median daily `vCPU-hour` quantity divided by 24. Resource co
 The median day removes weekend dips and single-day billing spikes such as the anomaly events in
 the synthetic dataset.
 
+`GET /api/resources/footprint/details` drills into individual resources. It accepts `service`,
+`project`, `env`, `name` (supports `*` and `?` wildcards), `label` (repeatable `key` or
+`key=value`), `minCost`, `maxCost`, `sort` (`size`, `cost`, `name`, `project`, `service`) and
+`direction`. Rows carry name, project, zone, machine type or retention, size, monthly run-rate,
+savings and labels. Synthetic mode lists the full inventory; BigQuery mode lists the rows present
+in `resource_snapshot` and derives sizes from the snapshot metadata.
+
 Caching strategy is therefore different from a request-time query design:
 
 | Data | Freshness |
