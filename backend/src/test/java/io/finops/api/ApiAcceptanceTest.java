@@ -175,6 +175,28 @@ class ApiAcceptanceTest {
     }
 
     @Test
+    void resourceFootprintDetailsDrillDownByWildcardAndLabel() throws Exception {
+        HttpResponse<String> response = get(
+                "/api/resources/footprint/details?service=Compute%20Engine&name=checkout-*&sort=cost&direction=desc");
+
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.body())
+                .contains("\"summary\"")
+                .contains("\"labels\"")
+                .contains("\"items\"")
+                .contains("\"name\":\"checkout-api-01\"")
+                .contains("\"monthlyCost\"")
+                .doesNotContain("\"name\":\"kafka-broker-01\"");
+
+        HttpResponse<String> labelled = get(
+                "/api/resources/footprint/details?label=env%3Dproduction&maxCost=100");
+        assertThat(labelled.statusCode()).isEqualTo(200);
+        assertThat(labelled.body())
+                .contains("\"env\":\"production\"")
+                .contains("\"monthlyCost\"");
+    }
+
+    @Test
     void anomaliesExposeSeveritySummary() throws Exception {
         HttpResponse<String> response = get("/api/anomalies?severity=high");
 

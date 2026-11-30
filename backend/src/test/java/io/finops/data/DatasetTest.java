@@ -2,6 +2,7 @@ package io.finops.data;
 
 import io.finops.domain.CostRecord;
 import io.finops.domain.Resource;
+import io.finops.domain.ResourceDetail;
 import io.finops.support.TestData;
 import org.junit.jupiter.api.Test;
 
@@ -36,6 +37,11 @@ class DatasetTest {
         assertThat(dataset.inventoryCount("ecom-prod-core", "BUCKET")).isEqualTo(1);
         assertThat(dataset.inventoryCount("ecom-prod-core", "CLOUD_SQL")).isEqualTo(2);
         assertThat(dataset.inventoryCount("ecom-prod-shared", "LOGGING_BUCKET")).isEqualTo(1);
+        assertThat(dataset.inventoryDetails()).isNotEmpty();
+        assertThat(dataset.inventoryDetails()).extracting(ResourceDetail::service)
+                .contains("Compute Engine", "Cloud Storage", "Cloud SQL", "Cloud Logging");
+        assertThat(dataset.inventoryDetails()).allSatisfy(detail ->
+                assertThat(detail.labels()).containsKey("env"));
     }
 
     @Test

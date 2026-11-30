@@ -2,6 +2,7 @@ package io.finops.data;
 
 import io.finops.domain.CostRecord;
 import io.finops.domain.Resource;
+import io.finops.domain.ResourceDetail;
 import org.springframework.stereotype.Component;
 
 import java.time.DayOfWeek;
@@ -14,6 +15,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.SplittableRandom;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Deterministic synthetic billing dataset that mirrors the shape of a GCP Cloud
@@ -40,6 +43,7 @@ public class Dataset {
     private final List<Line> lines = new ArrayList<>();
     private volatile List<CostRecord> records = new ArrayList<>();
     private volatile List<Resource> resources = new ArrayList<>();
+    private volatile List<ResourceDetail> inventoryDetails = new ArrayList<>();
     private volatile Map<String, ProjectInfo> projects = new LinkedHashMap<>();
     private volatile LocalDate minDate = DATA_START;
     private volatile LocalDate maxDate = DATA_END;
@@ -73,6 +77,7 @@ public class Dataset {
         defineResources();
         this.records = List.copyOf(records);
         this.resources = List.copyOf(resources);
+        this.inventoryDetails = List.copyOf(inventoryDetails);
         this.projects = Collections.unmodifiableMap(new LinkedHashMap<>(projects));
         this.inventoryCounts = Collections.unmodifiableMap(new LinkedHashMap<>(inventoryCounts));
         this.minDate = DATA_START;
@@ -85,6 +90,7 @@ public class Dataset {
         this.records = List.copyOf(snapshot.records());
         this.resources = List.copyOf(snapshot.resources());
         this.projects = Collections.unmodifiableMap(new LinkedHashMap<>(snapshot.projects()));
+        this.inventoryDetails = detailsFrom(snapshot.resources());
         this.inventoryCounts = inventoryCounts(snapshot.resources());
         this.minDate = snapshot.minDate();
         this.maxDate = snapshot.maxDate();
@@ -97,6 +103,11 @@ public class Dataset {
 
     public List<Resource> resources() {
         return resources;
+    }
+
+    /** Full inventory rows backing the footprint drill-down. */
+    public List<ResourceDetail> inventoryDetails() {
+        return inventoryDetails;
     }
 
     /**
@@ -503,11 +514,17 @@ public class Dataset {
 
         // ML platform
         count("ecom-prod-ml", "VM");
+        detail("gpu-trainer-01", "VM", "Compute Engine", "ecom-prod-ml", "recommendations", "eu-west2",
+                "eu-west2-a", "RUNNING", "a2-highgpu-1g", 12d, 85d, null, null, null, null,
+                1850, 1018, labels("ecom-prod-ml", "recommendations", "machine-family", "a2-highgpu"));
         res("gpu-trainer-01", "VM", "ecom-prod-ml", "recommendations", "eu-west2", "eu-west2-a", "RUNNING",
                 45.0, 63.0, null, null, 1850, "a2-highgpu-1g",
                 "GPU training runs on on-demand capacity",
                 "Move batch training to Spot VMs with checkpointing", 1018, "pricing-model");
         count("ecom-prod-ml", "VM");
+        detail("gpu-trainer-02", "VM", "Compute Engine", "ecom-prod-ml", "recommendations", "eu-west2",
+                "eu-west2-b", "RUNNING", "a2-highgpu-1g", 12d, 85d, null, null, null, null,
+                1850, 1665, labels("ecom-prod-ml", "recommendations", "machine-family", "a2-highgpu"));
         res("gpu-trainer-02", "VM", "ecom-prod-ml", "recommendations", "eu-west2", "eu-west2-b", "RUNNING",
                 8.0, 12.0, null, null, 1850, "a2-highgpu-1g",
                 "GPU instance idle for 14 days (CPU 8%, no jobs)",
@@ -522,11 +539,17 @@ public class Dataset {
 
         // DR warm standby
         count("ecom-dr", "VM");
+        detail("dr-standby-01", "VM", "Compute Engine", "ecom-dr", "warm-standby", "eu-west1",
+                "eu-west1-a", "RUNNING", "n2-standard-8", 8d, 32d, null, null, null, null,
+                620, 279, labels("ecom-dr", "warm-standby", "machine-family", "n2-standard"));
         res("dr-standby-01", "VM", "ecom-dr", "warm-standby", "eu-west1", "eu-west1-a", "RUNNING",
                 3.0, 9.0, null, null, 620, "n2-standard-8",
                 "Warm standby running full size while idle",
                 "Keep a single zonal standby and scale the second node on failover", 279, "dr-standby");
         count("ecom-dr", "VM");
+        detail("dr-standby-02", "VM", "Compute Engine", "ecom-dr", "warm-standby", "eu-west1",
+                "eu-west1-b", "RUNNING", "n2-standard-8", 8d, 32d, null, null, null, null,
+                610, 275, labels("ecom-dr", "warm-standby", "machine-family", "n2-standard"));
         res("dr-standby-02", "VM", "ecom-dr", "warm-standby", "eu-west1", "eu-west1-b", "RUNNING",
                 2.0, 8.0, null, null, 610, "n2-standard-8",
                 "Warm standby running full size while idle",
@@ -628,10 +651,11 @@ public class Dataset {
                     double cpu, double memory, double cost) {
         count(projectId, "VM");
         ProjectInfo project = projects.get(projectId);
-        String finding;
-        String recommendation;
-        double savings;
-        String rule;
+        MachineSpec spec = machineSpec(machine);
+        String finding = null;
+        String recommendation = null;
+        double savings = 0;
+        String rule = "";
         if (cpu < 5) {
             boolean production = "production".equals(project.environment());
             finding = "Idle — sustained CPU below 5%";
@@ -650,51 +674,79 @@ public class Dataset {
             recommendation = "Reduce memory or move to a compute-optimised shape";
             savings = cost * 0.25;
             rule = "rightsize-memory";
-        } else {
-            return;
         }
-        res(name, "VM", projectId, usecase, zone.substring(0, zone.length() - 2), zone, "RUNNING",
-                cpu, memory, null, null, cost, machine, finding, recommendation, savings, rule);
+        detail(name, "VM", "Compute Engine", projectId, usecase, regionOf(zone), zone, "RUNNING",
+                machine, spec.vCpu(), spec.memoryGb(), null, null, null, null, cost, savings,
+                labels(projectId, usecase, "machine-family", machineFamily(machine)));
+        if (finding != null) {
+            res(name, "VM", projectId, usecase, regionOf(zone), zone, "RUNNING",
+                    cpu, memory, null, null, cost, machine, finding, recommendation, savings, rule);
+        }
     }
 
     private void disk(String name, String projectId, String usecase, String zone, String type,
                       int sizeGb, double cost, boolean attached, double usedPct) {
-        String region = zone.substring(0, zone.length() - 2);
+        String region = regionOf(zone);
+        String finding = null;
+        String recommendation = null;
+        double savings = 0;
+        String rule = "";
+        String status;
         if (!attached) {
-            res(name, "DISK", projectId, usecase, region, zone, "UNATTACHED",
-                    null, null, 0.0, 45, cost, type + " " + sizeGb + "GB",
-                    "Unattached persistent disk",
-                    "Snapshot once, then delete the disk", cost, "unattached-disk");
+            status = "UNATTACHED";
+            finding = "Unattached persistent disk";
+            recommendation = "Snapshot once, then delete the disk";
+            savings = cost;
+            rule = "unattached-disk";
         } else if (usedPct < 30) {
-            res(name, "DISK", projectId, usecase, region, zone, "ATTACHED",
-                    null, null, usedPct, null, cost, type + " " + sizeGb + "GB",
-                    "Provisioned capacity is more than 4x used space",
-                    "Reduce volume size to the next tier", cost * 0.30, "oversized-disk");
+            status = "ATTACHED";
+            finding = "Provisioned capacity is more than 4x used space";
+            recommendation = "Reduce volume size to the next tier";
+            savings = cost * 0.30;
+            rule = "oversized-disk";
+        } else {
+            status = "ATTACHED";
+        }
+        detail(name, "DISK", "Compute Engine", projectId, usecase, region, zone, status,
+                type + " " + sizeGb + "GB", null, null, (double) sizeGb, null, null,
+                attached ? usedPct : null, cost, savings,
+                labels(projectId, usecase, "disk-type", type));
+        if (finding != null) {
+            res(name, "DISK", projectId, usecase, region, zone, status,
+                    null, null, usedPct, 45, cost, type + " " + sizeGb + "GB",
+                    finding, recommendation, savings, rule);
         }
     }
 
     private void snapshot(String name, String projectId, String usecase, String region,
                           double cost, int ageDays) {
-        if (ageDays <= 90) {
-            return;
+        detail(name, "SNAPSHOT", "Compute Engine", projectId, usecase, region, "", "ACTIVE",
+                "pd-snapshot", null, null, round(cost * 8, 2), null, null, null, cost,
+                ageDays > 90 ? cost : 0,
+                labels(projectId, usecase, "age-days", String.valueOf(ageDays)));
+        if (ageDays > 90) {
+            res(name, "SNAPSHOT", projectId, usecase, region, "", "ACTIVE",
+                    null, null, null, ageDays, cost, "pd-snapshot",
+                    "Snapshot retention exceeded 90 days",
+                    "Confirm compliance window, then delete the snapshot", cost, "stale-snapshot");
         }
-        res(name, "SNAPSHOT", projectId, usecase, region, "", "ACTIVE",
-                null, null, null, ageDays, cost, "pd-snapshot",
-                "Snapshot retention exceeded 90 days",
-                "Confirm compliance window, then delete the snapshot", cost, "stale-snapshot");
     }
 
     private void bucket(String name, String projectId, String usecase, String region,
                         double sizeTb, double cost, double accessedPct) {
         count(projectId, "BUCKET");
-        if (accessedPct >= 35) {
-            return;
+        double savings = accessedPct < 35
+                ? accessedPct < 8 ? cost * 0.55 : cost * 0.40
+                : 0;
+        detail(name, "BUCKET", "Cloud Storage", projectId, usecase, region, "", "ACTIVE",
+                sizeTb + " TB", null, null, round(sizeTb * 1000, 2), null, null, accessedPct,
+                cost, savings, labels(projectId, usecase, "storage-class", "standard"));
+        if (accessedPct < 35) {
+            res(name, "BUCKET", projectId, usecase, region, "", "ACTIVE",
+                    null, null, accessedPct, null, cost, sizeTb + " TB",
+                    "Only " + (int) accessedPct + "% of objects read in the last 90 days",
+                    "Apply a lifecycle rule to Nearline/Coldline after 30 days", savings, "storage-lifecycle");
         }
-        double savings = accessedPct < 8 ? cost * 0.55 : cost * 0.40;
-        res(name, "BUCKET", projectId, usecase, region, "", "ACTIVE",
-                null, null, accessedPct, null, cost, sizeTb + " TB",
-                "Only " + (int) accessedPct + "% of objects read in the last 90 days",
-                "Apply a lifecycle rule to Nearline/Coldline after 30 days", savings, "storage-lifecycle");
     }
 
     private void sql(String name, String projectId, String usecase, String region,
@@ -702,16 +754,30 @@ public class Dataset {
         count(projectId, "CLOUD_SQL");
         ProjectInfo project = projects.get(projectId);
         boolean production = "production".equals(project.environment());
+        MachineSpec spec = sqlSpec(cost);
+        String finding = null;
+        String recommendation = null;
+        double savings = 0;
+        String rule = "";
         if (!production && ha) {
-            res(name, "CLOUD_SQL", projectId, usecase, region, "", "RUNNING",
-                    cpu, memory, null, null, cost, "PostgreSQL 16 · HA",
-                    "High availability enabled in a non-production environment",
-                    "Switch to zonal availability", cost * 0.45, "nonprod-ha");
+            finding = "High availability enabled in a non-production environment";
+            recommendation = "Switch to zonal availability";
+            savings = cost * 0.45;
+            rule = "nonprod-ha";
         } else if (cpu < 25) {
+            finding = "Instance sized for peak load, average CPU " + (int) cpu + "%";
+            recommendation = "Reduce vCPU and memory by one tier";
+            savings = cost * 0.30;
+            rule = "rightsize-database";
+        }
+        String machine = "PostgreSQL 16" + (ha ? " · HA" : " · Zonal");
+        detail(name, "CLOUD_SQL", "Cloud SQL", projectId, usecase, region, "", "RUNNING",
+                machine, spec.vCpu(), spec.memoryGb(), round(cost * 0.30, 2), null, null, null,
+                cost, savings,
+                labels(projectId, usecase, "engine", "postgresql", "ha", String.valueOf(ha)));
+        if (finding != null) {
             res(name, "CLOUD_SQL", projectId, usecase, region, "", "RUNNING",
-                    cpu, memory, null, null, cost, "PostgreSQL 16 · HA",
-                    "Instance sized for peak load, average CPU " + (int) cpu + "%",
-                    "Reduce vCPU and memory by one tier", cost * 0.30, "rightsize-database");
+                    cpu, memory, null, null, cost, machine, finding, recommendation, savings, rule);
         }
     }
 
@@ -761,11 +827,199 @@ public class Dataset {
 
     private void logBucket(String name, String projectId, String region, int retentionDays, double cost) {
         count(projectId, "LOGGING_BUCKET");
+        double savings = cost * (projectId.contains("prod") ? 0.30 : 0.50);
+        detail(name, "LOGGING_BUCKET", "Cloud Logging", projectId, "observability", region, "", "ACTIVE",
+                retentionDays + "-day retention", null, null, round(cost * 35, 2),
+                round(cost / 0.46 / 30, 1), retentionDays, null, cost, savings,
+                labels(projectId, "observability", "retention", retentionDays + "d"));
         res(name, "LOGGING_BUCKET", projectId, "observability", region, "", "ACTIVE",
                 null, null, null, null, cost, retentionDays + "-day retention",
                 "Retention set to " + retentionDays + " days for all log severities",
                 "Route debug/info logs to a 7-day bucket, keep audit logs at 30 days",
-                cost * (projectId.contains("prod") ? 0.30 : 0.50), "log-retention");
+                savings, "log-retention");
+    }
+
+    private void detail(String name, String type, String service, String projectId, String usecase,
+                        String region, String zone, String status, String machine,
+                        Double vCpu, Double memoryGb, Double sizeGb, Double dailyIngestGb,
+                        Integer retentionDays, Double accessPct, double cost, double savings,
+                        Map<String, String> labels) {
+        ProjectInfo project = projects.get(projectId);
+        inventoryDetails.add(new ResourceDetail(
+                slug(name),
+                name,
+                service,
+                type,
+                projectId,
+                project == null ? projectId : project.name(),
+                project == null ? "unknown" : project.environment(),
+                usecase,
+                region == null ? "" : region,
+                zone == null ? "" : zone,
+                status,
+                machine == null ? "" : machine,
+                vCpu,
+                memoryGb,
+                sizeGb,
+                dailyIngestGb,
+                retentionDays,
+                accessPct,
+                round(cost, 2),
+                round(savings, 2),
+                labels
+        ));
+    }
+
+    private Map<String, String> labels(String projectId, String usecase, String... extra) {
+        ProjectInfo project = projects.get(projectId);
+        Map<String, String> labels = new LinkedHashMap<>();
+        labels.put("env", project == null ? "unknown" : project.environment());
+        labels.put("usecase", usecase);
+        labels.put("owner", project == null ? "unassigned" : slug(project.owner()));
+        labels.put("cost-center", project == null ? "unknown" : project.costCenter());
+        for (int i = 0; i + 1 < extra.length; i += 2) {
+            labels.put(extra[i], extra[i + 1]);
+        }
+        return Collections.unmodifiableMap(labels);
+    }
+
+    private static MachineSpec machineSpec(String machine) {
+        if (machine == null || machine.isBlank()) {
+            return new MachineSpec(0, 0);
+        }
+        return switch (machine) {
+            case "e2-micro" -> new MachineSpec(2, 1);
+            case "e2-small" -> new MachineSpec(2, 2);
+            case "e2-medium" -> new MachineSpec(2, 4);
+            case "a2-highgpu-1g" -> new MachineSpec(12, 85);
+            case "a2-highgpu-2g" -> new MachineSpec(24, 170);
+            case "a2-highgpu-4g" -> new MachineSpec(48, 340);
+            default -> {
+                String[] parts = machine.split("-");
+                try {
+                    double cpu = Double.parseDouble(parts[parts.length - 1]);
+                    String family = parts.length >= 3 ? parts[1] : "standard";
+                    double memory = switch (family) {
+                        case "highmem" -> cpu * 8;
+                        case "highcpu" -> cpu;
+                        default -> cpu * 4;
+                    };
+                    yield new MachineSpec(cpu, memory);
+                } catch (NumberFormatException ex) {
+                    yield new MachineSpec(0, 0);
+                }
+            }
+        };
+    }
+
+    private static MachineSpec sqlSpec(double monthlyCost) {
+        if (monthlyCost >= 1200) {
+            return new MachineSpec(8, 52);
+        }
+        if (monthlyCost >= 900) {
+            return new MachineSpec(4, 26);
+        }
+        if (monthlyCost >= 600) {
+            return new MachineSpec(4, 16);
+        }
+        if (monthlyCost >= 300) {
+            return new MachineSpec(2, 8);
+        }
+        return new MachineSpec(1, 4);
+    }
+
+    private static String machineFamily(String machine) {
+        if (machine == null || machine.isBlank()) {
+            return "unknown";
+        }
+        String[] parts = machine.split("-");
+        return parts.length >= 2 ? parts[0] + "-" + parts[1] : machine;
+    }
+
+    private static String regionOf(String zone) {
+        return zone == null || zone.length() <= 2 ? "" : zone.substring(0, zone.length() - 2);
+    }
+
+    private List<ResourceDetail> detailsFrom(List<Resource> source) {
+        List<ResourceDetail> details = new ArrayList<>();
+        for (Resource resource : source) {
+            String service = switch (resource.type()) {
+                case "VM", "DISK", "SNAPSHOT" -> "Compute Engine";
+                case "BUCKET" -> "Cloud Storage";
+                case "CLOUD_SQL" -> "Cloud SQL";
+                case "LOGGING_BUCKET" -> "Cloud Logging";
+                default -> null;
+            };
+            if (service == null) {
+                continue;
+            }
+            MachineSpec spec = "CLOUD_SQL".equals(resource.type())
+                    ? sqlSpec(resource.monthlyCost())
+                    : "VM".equals(resource.type())
+                        ? machineSpec(resource.machineType())
+                        : new MachineSpec(0, 0);
+            Double sizeGb = switch (resource.type()) {
+                case "BUCKET", "DISK" -> parseSizeGb(resource.machineType());
+                case "SNAPSHOT" -> round(resource.monthlyCost() * 8, 2);
+                case "LOGGING_BUCKET" -> round(resource.monthlyCost() * 35, 2);
+                case "CLOUD_SQL" -> round(resource.monthlyCost() * 0.30, 2);
+                default -> null;
+            };
+            Integer retention = "LOGGING_BUCKET".equals(resource.type())
+                    ? parseRetention(resource.machineType())
+                    : null;
+            Double dailyIngest = "LOGGING_BUCKET".equals(resource.type())
+                    ? round(resource.monthlyCost() / 0.46 / 30, 1)
+                    : null;
+            details.add(new ResourceDetail(
+                    resource.id(),
+                    resource.name(),
+                    service,
+                    resource.type(),
+                    resource.projectId(),
+                    resource.projectName(),
+                    resource.environment(),
+                    resource.usecase(),
+                    resource.region(),
+                    resource.zone(),
+                    resource.status(),
+                    resource.machineType(),
+                    spec.vCpu() > 0 ? spec.vCpu() : null,
+                    spec.memoryGb() > 0 ? spec.memoryGb() : null,
+                    sizeGb,
+                    dailyIngest,
+                    retention,
+                    resource.diskUsedPct(),
+                    resource.monthlyCost(),
+                    resource.potentialSavings(),
+                    labels(resource.projectId(), resource.usecase())
+            ));
+        }
+        return List.copyOf(details);
+    }
+
+    private static Double parseSizeGb(String value) {
+        if (value == null) {
+            return null;
+        }
+        Matcher matcher = Pattern.compile("([0-9]+(?:\\.[0-9]+)?)\\s*(TB|GB)", Pattern.CASE_INSENSITIVE)
+                .matcher(value);
+        if (!matcher.find()) {
+            return null;
+        }
+        double amount = Double.parseDouble(matcher.group(1));
+        return "TB".equalsIgnoreCase(matcher.group(2)) ? amount * 1000 : amount;
+    }
+
+    private static Integer parseRetention(String value) {
+        if (value == null) {
+            return null;
+        }
+        Matcher matcher = Pattern.compile("(\\d+)-day").matcher(value);
+        return matcher.find() ? Integer.parseInt(matcher.group(1)) : null;
+    }
+
+    private record MachineSpec(double vCpu, double memoryGb) {
     }
 
     private void res(String name, String type, String projectId, String usecase, String region, String zone,
