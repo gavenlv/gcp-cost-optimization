@@ -152,6 +152,29 @@ class ApiAcceptanceTest {
     }
 
     @Test
+    void resourceFootprintReportsSizesByService() throws Exception {
+        HttpResponse<String> response = get("/api/resources/footprint?env=production");
+
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.body())
+                .contains("\"summary\"")
+                .contains("\"windowDays\":30")
+                .contains("\"services\"")
+                .contains("\"service\":\"Compute Engine\"")
+                .contains("\"service\":\"Cloud Storage\"")
+                .contains("\"service\":\"Cloud SQL\"")
+                .contains("\"service\":\"Cloud Logging\"")
+                .contains("\"sizeGb\"")
+                .contains("\"dailyIngestGb\"");
+
+        HttpResponse<String> filtered = get("/api/resources/footprint?service=Cloud%20Storage");
+        assertThat(filtered.statusCode()).isEqualTo(200);
+        assertThat(filtered.body())
+                .contains("\"service\":\"Cloud Storage\"")
+                .doesNotContain("\"service\":\"Compute Engine\"");
+    }
+
+    @Test
     void anomaliesExposeSeveritySummary() throws Exception {
         HttpResponse<String> response = get("/api/anomalies?severity=high");
 
@@ -215,7 +238,7 @@ class ApiAcceptanceTest {
     @Test
     void singlePageRoutesForwardToIndex() throws Exception {
         for (String route : List.of("/", "/overview", "/explorer", "/trends", "/recommendations",
-                "/resources", "/governance", "/pricing")) {
+                "/resources", "/inventory", "/governance", "/pricing")) {
             HttpResponse<String> response = get(route);
             assertThat(response.statusCode()).as(route).isEqualTo(200);
             assertThat(response.headers().firstValue("content-type").orElse("")).as(route).contains("text/html");

@@ -11,6 +11,7 @@ export const queryKeys = {
   records: (params: string) => ['records', params] as const,
   recommendations: (params: string) => ['recommendations', params] as const,
   resources: (params: string) => ['resources', params] as const,
+  resourceFootprint: (params: string) => ['resource-footprint', params] as const,
   anomalies: (params: string) => ['anomalies', params] as const,
   budgets: (month?: string) => ['budgets', month ?? 'current'] as const,
   pricing: ['pricing'] as const,

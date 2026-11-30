@@ -32,6 +32,10 @@ class DatasetTest {
             assertThat(record.grossCost() - record.credits()).isCloseTo(record.cost(), org.assertj.core.api.Assertions.within(0.02));
         });
         assertThat(dataset.resources()).allMatch(resource -> resource.potentialSavings() >= 0);
+        assertThat(dataset.inventoryCount("ecom-prod-core", "VM")).isEqualTo(12);
+        assertThat(dataset.inventoryCount("ecom-prod-core", "BUCKET")).isEqualTo(1);
+        assertThat(dataset.inventoryCount("ecom-prod-core", "CLOUD_SQL")).isEqualTo(2);
+        assertThat(dataset.inventoryCount("ecom-prod-shared", "LOGGING_BUCKET")).isEqualTo(1);
     }
 
     @Test
@@ -63,6 +67,8 @@ class DatasetTest {
         assertThat(dataset.records()).containsExactly(record);
         assertThat(dataset.resources()).containsExactly(resource);
         assertThat(dataset.projects()).containsOnlyKeys("p");
+        assertThat(dataset.inventoryCount("p", "VM")).isEqualTo(1);
+        assertThat(dataset.inventoryCount("p", "BUCKET")).isZero();
     }
 
     @Test

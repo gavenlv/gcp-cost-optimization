@@ -14,6 +14,7 @@ import type {
   RecommendationsResponse,
   RecordsPage,
   ResourcesResponse,
+  ResourceFootprintResponse,
   SeriesResult,
   TableRow,
 } from './types';
@@ -126,6 +127,15 @@ export function useResources(params: URLSearchParams) {
   return useQuery({
     queryKey: queryKeys.resources(params.toString()),
     queryFn: () => request<ResourcesResponse>('/resources', params),
+    placeholderData: keepPreviousData,
+    refetchInterval: LIVE_REFETCH_MS,
+  });
+}
+
+export function useResourceFootprint(params: URLSearchParams) {
+  return useQuery({
+    queryKey: queryKeys.resourceFootprint(params.toString()),
+    queryFn: () => request<ResourceFootprintResponse>('/resources/footprint', params),
     placeholderData: keepPreviousData,
     refetchInterval: LIVE_REFETCH_MS,
   });

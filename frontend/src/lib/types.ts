@@ -253,6 +253,47 @@ export interface ResourcesResponse {
   items: Resource[];
 }
 
+export interface ResourceFootprint {
+  service: string;
+  resourceType: string;
+  projectId: string;
+  projectName: string;
+  environment: string;
+  region: string;
+  resourceCount: number;
+  sizeGb: number;
+  vCpu: number;
+  dailyIngestGb: number;
+}
+
+export interface ServiceFootprint {
+  service: string;
+  resourceType: string;
+  resources: number;
+  sizeGb: number;
+  sharePct: number;
+  vCpu: number;
+  dailyIngestGb: number;
+  projects: number;
+}
+
+export interface FootprintSummary {
+  source: string;
+  asOf: string;
+  windowDays: number;
+  services: number;
+  resources: number;
+  totalSizeGb: number;
+  totalVCpu: number;
+  totalDailyIngestGb: number;
+}
+
+export interface ResourceFootprintResponse {
+  summary: FootprintSummary;
+  services: ServiceFootprint[];
+  items: ResourceFootprint[];
+}
+
 export interface Anomaly {
   id: string;
   date: string;

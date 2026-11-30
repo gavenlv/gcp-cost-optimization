@@ -1,0 +1,176 @@
+{
+  "summary": {
+    "source": "synthetic",
+    "asOf": "2026-11-28",
+    "windowDays": 30,
+    "services": 4,
+    "resources": 50,
+    "totalSizeGb": 93600.5,
+    "totalVCpu": 162.6,
+    "totalDailyIngestGb": 174.5
+  },
+  "services": [
+    {
+      "service": "Cloud Storage",
+      "resourceType": "BUCKET",
+      "resources": 8,
+      "sizeGb": 65400.0,
+      "sharePct": 69.9,
+      "vCpu": 0.0,
+      "dailyIngestGb": 0.0,
+      "projects": 8
+    },
+    {
+      "service": "Cloud Logging",
+      "resourceType": "LOGGING_BUCKET",
+      "resources": 3,
+      "sizeGb": 18660.0,
+      "sharePct": 19.9,
+      "vCpu": 0.0,
+      "dailyIngestGb": 174.5,
+      "projects": 4
+    },
+    {
+      "service": "Compute Engine",
+      "resourceType": "VM",
+      "resources": 32,
+      "sizeGb": 5240.5,
+      "sharePct": 5.6,
+      "vCpu": 162.6,
+      "dailyIngestGb": 0.0,
+      "projects": 7
+    },
+    {
+      "service": "Cloud SQL",
+      "resourceType": "CLOUD_SQL",
+      "resources": 7,
+      "sizeGb": 4300.0,
+      "sharePct": 4.6,
+      "vCpu": 0.0,
+      "dailyIngestGb": 0.0,
+      "projects": 6
+    }
+  ],
+  "items": [
+    {
+      "service": "Cloud Storage",
+      "resourceType": "BUCKET",
+      "projectId": "ecom-prod-data",
+      "projectName": "Commerce Data Platform",
+      "environment": "production",
+      "region": "EU",
+      "resourceCount": 1,
+      "sizeGb": 41400.0,
+      "vCpu": 0.0,
+      "dailyIngestGb": 0.0
+    },
+    {
+      "service": "Cloud Storage",
+      "resourceType": "BUCKET",
+      "projectId": "ecom-prod-core",
+      "projectName": "Commerce Core Platform",
+      "environment": "production",
+      "region": "EU",
+      "resourceCount": 1,
+      "sizeGb": 24000.0,
+      "vCpu": 0.0,
+      "dailyIngestGb": 0.0
+    },
+    {
+      "service": "Cloud Logging",
+      "resourceType": "LOGGING_BUCKET",
+      "projectId": "ecom-prod-shared",
+      "projectName": "Shared Platform Services",
+      "environment": "production",
+      "region": "eu-west2",
+      "resourceCount": 1,
+      "sizeGb": 11700.0,
+      "vCpu": 0.0,
+      "dailyIngestGb": 98.4
+    },
+    {
+      "service": "Cloud Logging",
+      "resourceType": "LOGGING_BUCKET",
+      "projectId": "ecom-prod-core",
+      "projectName": "Commerce Core Platform",
+      "environment": "production",
+      "region": "eu-west2",
+      "resourceCount": 1,
+      "sizeGb": 5880.0,
+      "vCpu": 0.0,
+      "dailyIngestGb": 44.1
+    },
+    {
+      "service": "Compute Engine",
+      "resourceType": "VM",
+      "projectId": "ecom-prod-core",
+      "projectName": "Commerce Core Platform",
+      "environment": "production",
+      "region": "eu-west2",
+      "resourceCount": 12,
+      "sizeGb": 1765.0,
+      "vCpu": 58.4,
+      "dailyIngestGb": 0.0
+    },
+    {
+      "service": "Compute Engine",
+      "resourceType": "VM",
+      "projectId": "ecom-prod-data",
+      "projectName": "Commerce Data Platform",
+      "environment": "production",
+      "region": "eu-west2",
+      "resourceCount": 3,
+      "sizeGb": 1200.0,
+      "vCpu": 76.2,
+      "dailyIngestGb": 0.0
+    },
+    {
+      "service": "Compute Engine",
+      "resourceType": "VM",
+      "projectId": "ecom-prod-ml",
+      "projectName": "ML & Personalisation",
+      "environment": "production",
+      "region": "eu-west2",
+      "resourceCount": 4,
+      "sizeGb": 980.0,
+      "vCpu": 18.0,
+      "dailyIngestGb": 0.0
+    },
+    {
+      "service": "Cloud SQL",
+      "resourceType": "CLOUD_SQL",
+      "projectId": "ecom-prod-core",
+      "projectName": "Commerce Core Platform",
+      "environment": "production",
+      "region": "eu-west2",
+      "resourceCount": 2,
+      "sizeGb": 1450.0,
+      "vCpu": 0.0,
+      "dailyIngestGb": 0.0
+    },
+    {
+      "service": "Cloud SQL",
+      "resourceType": "CLOUD_SQL",
+      "projectId": "ecom-prod-data",
+      "projectName": "Commerce Data Platform",
+      "environment": "production",
+      "region": "eu-west2",
+      "resourceCount": 1,
+      "sizeGb": 900.0,
+      "vCpu": 0.0,
+      "dailyIngestGb": 0.0
+    },
+    {
+      "service": "Cloud SQL",
+      "resourceType": "CLOUD_SQL",
+      "projectId": "ecom-dr",
+      "projectName": "Disaster Recovery",
+      "environment": "production",
+      "region": "eu-west1",
+      "resourceCount": 1,
+      "sizeGb": 620.0,
+      "vCpu": 0.0,
+      "dailyIngestGb": 0.0
+    }
+  ]
+}

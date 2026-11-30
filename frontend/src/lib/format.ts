@@ -55,6 +55,22 @@ export function percent(value: number, digits = 1): string {
   return `${value.toFixed(digits)}%`;
 }
 
+/** Formats a GB quantity as GB or TB with sensible precision. */
+export function formatStorage(gb: number): string {
+  if (!Number.isFinite(gb)) {
+    return '—';
+  }
+  const abs = Math.abs(gb);
+  if (abs >= 1_000) {
+    const tb = gb / 1_000;
+    return `${tb.toFixed(tb >= 10 ? 1 : 2)} TB`;
+  }
+  if (abs >= 10) {
+    return `${Math.round(gb)} GB`;
+  }
+  return `${gb.toFixed(1)} GB`;
+}
+
 export function signedPercent(value: number, digits = 1): string {
   const sign = value > 0 ? '+' : '';
   return `${sign}${value.toFixed(digits)}%`;

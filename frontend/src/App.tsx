@@ -9,6 +9,7 @@ import ExplorerPage from './pages/ExplorerPage';
 import TrendsPage from './pages/TrendsPage';
 import RecommendationsPage from './pages/RecommendationsPage';
 import ResourcesPage from './pages/ResourcesPage';
+import InventoryPage from './pages/InventoryPage';
 import GovernancePage from './pages/GovernancePage';
 import PricingPage from './pages/PricingPage';
 
@@ -64,6 +65,7 @@ export default function App() {
           <Route path="/trends" element={<TrendsPage />} />
           <Route path="/recommendations" element={<RecommendationsPage />} />
           <Route path="/resources" element={<ResourcesPage />} />
+          <Route path="/inventory" element={<InventoryPage />} />
           <Route path="/governance" element={<GovernancePage />} />
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="*" element={<Navigate to="/overview" replace />} />

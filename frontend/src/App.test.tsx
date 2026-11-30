@@ -29,6 +29,7 @@ describe('application acceptance', () => {
     ['/trends', 'Cost trends'],
     ['/recommendations', 'Recommendations'],
     ['/resources', 'Resource efficiency'],
+    ['/inventory', 'Resource inventory'],
     ['/governance', 'Budgets & anomalies'],
     ['/pricing', 'Pricing models'],
   ];

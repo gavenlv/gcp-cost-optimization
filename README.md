@@ -22,6 +22,7 @@ The product answers four questions:
 | `/trends` | Stacked bar/area composition, weekly/monthly heatmap, period-over-period movers, concentration, small multiples |
 | `/recommendations` | Ranked optimisation backlog with an evidence drawer, accept / implement / dismiss workflow |
 | `/resources` | Idle, unattached and under-utilised inventory with utilisation bars and savings |
+| `/inventory` | Compute Engine, Cloud Storage, Cloud SQL and Cloud Logging footprint with size by service and project |
 | `/governance` | Monthly budget envelopes, burn-rate projection and anomaly investigation |
 | `/pricing` | Charging model, commitment terms and rate card for 24 services, plus a commitment calculator |
 
@@ -162,6 +163,12 @@ starts immediately on a virtual thread without blocking startup, then repeats ev
 A failed pull keeps the last good snapshot. The UI polls `/api/data-source` and refetches every
 chart every 60 seconds; the header button forces a pull via `POST /api/data-source/refresh`.
 
+The resource footprint pull reuses the same snapshot. For each service it reads the Cloud Billing
+usage quantity over the trailing 30 days — `GB-month` for provisioned and stored capacity,
+`vCPU-hour` for Compute Engine cores and `GiB` for Cloud Logging ingest — takes the median day to
+remove weekend dips and one-off spikes, and joins the resource counts from the inventory snapshot.
+This works without extra credentials for both synthetic mode and the live BigQuery export.
+
 To create the export, normalized view, daily aggregate and the optional resource snapshot, follow
 [docs/real-gcp-data.md](docs/real-gcp-data.md). The API shape and every screen stay unchanged.
 
@@ -177,6 +184,7 @@ To create the export, normalized view, daily aggregate and the optional resource
 | GET | `/api/costs/export.csv` | CSV export of the current slice (UTF-8, BOM for Excel) |
 | GET | `/api/recommendations` | Backlog + summary; `PATCH /api/recommendations/{id}` updates status |
 | GET | `/api/resources` | Resource inventory findings with filtered summary |
+| GET | `/api/resources/footprint` | Compute Engine, Cloud Storage, Cloud SQL and Cloud Logging size by service and project |
 | GET | `/api/anomalies` | Detected deviations with severity and likely cause |
 | GET | `/api/budgets` | Monthly envelopes, actuals and burn-rate forecast |
 | GET | `/api/pricing` | Pricing models, services, rate cards, regions |

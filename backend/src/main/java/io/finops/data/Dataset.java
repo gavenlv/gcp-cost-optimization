@@ -44,6 +44,7 @@ public class Dataset {
     private volatile LocalDate minDate = DATA_START;
     private volatile LocalDate maxDate = DATA_END;
     private volatile String source = "synthetic";
+    private volatile Map<String, Integer> inventoryCounts = new LinkedHashMap<>();
 
     /** Explicit cost shocks used by the anomaly detector and the investigation feed. */
     private static final Map<String, Double> EVENTS = Map.ofEntries(
@@ -73,6 +74,7 @@ public class Dataset {
         this.records = List.copyOf(records);
         this.resources = List.copyOf(resources);
         this.projects = Collections.unmodifiableMap(new LinkedHashMap<>(projects));
+        this.inventoryCounts = Collections.unmodifiableMap(new LinkedHashMap<>(inventoryCounts));
         this.minDate = DATA_START;
         this.maxDate = DATA_END;
         this.source = "synthetic";
@@ -83,6 +85,7 @@ public class Dataset {
         this.records = List.copyOf(snapshot.records());
         this.resources = List.copyOf(snapshot.resources());
         this.projects = Collections.unmodifiableMap(new LinkedHashMap<>(snapshot.projects()));
+        this.inventoryCounts = inventoryCounts(snapshot.resources());
         this.minDate = snapshot.minDate();
         this.maxDate = snapshot.maxDate();
         this.source = snapshot.source();
@@ -94,6 +97,32 @@ public class Dataset {
 
     public List<Resource> resources() {
         return resources;
+    }
+
+    /**
+     * Number of inventory items of a type in a project. The synthetic dataset
+     * counts every defined resource, including healthy ones that never raise a
+     * finding. Snapshots pulled from BigQuery only carry the rows present in the
+     * optional resource table.
+     */
+    public int inventoryCount(String projectId, String type) {
+        return inventoryCounts.getOrDefault(inventoryKey(projectId, type), 0);
+    }
+
+    private static Map<String, Integer> inventoryCounts(List<Resource> resources) {
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        for (Resource resource : resources) {
+            counts.merge(inventoryKey(resource.projectId(), resource.type()), 1, Integer::sum);
+        }
+        return Collections.unmodifiableMap(counts);
+    }
+
+    private void count(String projectId, String type) {
+        inventoryCounts.merge(inventoryKey(projectId, type), 1, Integer::sum);
+    }
+
+    private static String inventoryKey(String projectId, String type) {
+        return projectId + "|" + type;
     }
 
     public Map<String, ProjectInfo> projects() {
@@ -473,10 +502,12 @@ public class Dataset {
         vm("kafka-broker-03", "ecom-prod-data", "streaming-ingest", "eu-west2-c", "n2-standard-16", 51, 68, 815);
 
         // ML platform
+        count("ecom-prod-ml", "VM");
         res("gpu-trainer-01", "VM", "ecom-prod-ml", "recommendations", "eu-west2", "eu-west2-a", "RUNNING",
                 45.0, 63.0, null, null, 1850, "a2-highgpu-1g",
                 "GPU training runs on on-demand capacity",
                 "Move batch training to Spot VMs with checkpointing", 1018, "pricing-model");
+        count("ecom-prod-ml", "VM");
         res("gpu-trainer-02", "VM", "ecom-prod-ml", "recommendations", "eu-west2", "eu-west2-b", "RUNNING",
                 8.0, 12.0, null, null, 1850, "a2-highgpu-1g",
                 "GPU instance idle for 14 days (CPU 8%, no jobs)",
@@ -490,10 +521,12 @@ public class Dataset {
         vm("ci-runner-02", "ecom-prod-shared", "ci-cd", "eu-west2-c", "n2-standard-4", 9, 24, 180);
 
         // DR warm standby
+        count("ecom-dr", "VM");
         res("dr-standby-01", "VM", "ecom-dr", "warm-standby", "eu-west1", "eu-west1-a", "RUNNING",
                 3.0, 9.0, null, null, 620, "n2-standard-8",
                 "Warm standby running full size while idle",
                 "Keep a single zonal standby and scale the second node on failover", 279, "dr-standby");
+        count("ecom-dr", "VM");
         res("dr-standby-02", "VM", "ecom-dr", "warm-standby", "eu-west1", "eu-west1-b", "RUNNING",
                 2.0, 8.0, null, null, 610, "n2-standard-8",
                 "Warm standby running full size while idle",
@@ -593,6 +626,7 @@ public class Dataset {
 
     private void vm(String name, String projectId, String usecase, String zone, String machine,
                     double cpu, double memory, double cost) {
+        count(projectId, "VM");
         ProjectInfo project = projects.get(projectId);
         String finding;
         String recommendation;
@@ -652,6 +686,7 @@ public class Dataset {
 
     private void bucket(String name, String projectId, String usecase, String region,
                         double sizeTb, double cost, double accessedPct) {
+        count(projectId, "BUCKET");
         if (accessedPct >= 35) {
             return;
         }
@@ -664,6 +699,7 @@ public class Dataset {
 
     private void sql(String name, String projectId, String usecase, String region,
                      double cpu, double memory, double cost, boolean ha) {
+        count(projectId, "CLOUD_SQL");
         ProjectInfo project = projects.get(projectId);
         boolean production = "production".equals(project.environment());
         if (!production && ha) {
@@ -724,6 +760,7 @@ public class Dataset {
     }
 
     private void logBucket(String name, String projectId, String region, int retentionDays, double cost) {
+        count(projectId, "LOGGING_BUCKET");
         res(name, "LOGGING_BUCKET", projectId, "observability", region, "", "ACTIVE",
                 null, null, null, null, cost, retentionDays + "-day retention",
                 "Retention set to " + retentionDays + " days for all log severities",

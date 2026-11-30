@@ -228,6 +228,24 @@ CREATE TABLE `PROJECT.finops.resource_snapshot` (
 If the table does not exist, the loader logs a single warning and the backlog falls back to the
 billing-only aggregate recommendations; cost charts are unaffected.
 
+### Resource footprint by service
+
+`GET /api/resources/footprint` reports Compute Engine, Cloud Storage, Cloud SQL and Cloud
+Logging capacity without any additional export. It reuses the usage quantities from the same
+`agg_daily` pull over a trailing 30-day window:
+
+| Service | Size source | Normalisation |
+| --- | --- | --- |
+| Compute Engine | `usage` where `unit = GB-month` (persistent disks and snapshots) | Median day × 30 |
+| Cloud Storage | `usage` where `unit = GB-month` (Standard, Nearline, Coldline) | Median day × 30 |
+| Cloud SQL | `usage` where `unit = GB-month` (SSD storage) | Median day × 30 |
+| Cloud Logging | `usage` where `unit = GB-month` (log storage) and `unit = GiB` (ingest) | Median day × 30 for storage, median day for daily ingest |
+
+Compute vCPU is the median daily `vCPU-hour` quantity divided by 24. Resource counts come from
+`resource_snapshot`; when that table is empty the size is still reported and the count is zero.
+The median day removes weekend dips and single-day billing spikes such as the anomaly events in
+the synthetic dataset.
+
 Caching strategy is therefore different from a request-time query design:
 
 | Data | Freshness |
