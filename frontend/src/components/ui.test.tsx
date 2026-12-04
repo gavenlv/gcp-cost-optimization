@@ -113,11 +113,11 @@ describe('ui primitives', () => {
 
   it('renders KPI cards with a delta footer', () => {
     render(
-      <KpiCard label="Net spend" value="€99,465" icon={Target} accent="green" delta={9.45} deltaSuffix="vs prior" />,
+      <KpiCard label="Net spend" value="$99,465" icon={Target} accent="green" delta={9.45} deltaSuffix="vs prior" />,
     );
 
     expect(screen.getByText('Net spend')).toBeInTheDocument();
-    expect(screen.getByText('€99,465')).toBeInTheDocument();
+    expect(screen.getByText('$99,465')).toBeInTheDocument();
     expect(screen.getByText('+9.4%')).toBeInTheDocument();
     expect(screen.getByText('vs prior')).toBeInTheDocument();
   });
@@ -128,7 +128,7 @@ describe('ui primitives', () => {
         <LoadingPanel label="Aggregating" height={120} />
         <EmptyState icon={Target} title="Nothing here" description="Try another filter" />
         <FieldLabel>Period</FieldLabel>
-        <InlineStat label="Total" value="€1,000" />
+        <InlineStat label="Total" value="$1,000" />
         <Divider />
       </>,
     );
@@ -138,7 +138,7 @@ describe('ui primitives', () => {
     expect(screen.getByText('Try another filter')).toBeInTheDocument();
     expect(screen.getByText('Period')).toBeInTheDocument();
     expect(screen.getByText('Total')).toBeInTheDocument();
-    expect(screen.getByText('€1,000')).toBeInTheDocument();
+    expect(screen.getByText('$1,000')).toBeInTheDocument();
   });
 
   it('composes button classes for every variant', () => {

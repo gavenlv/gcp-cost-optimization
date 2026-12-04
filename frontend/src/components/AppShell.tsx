@@ -143,7 +143,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               Organisation
             </span>
             <span className="rounded bg-emerald-400/10 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-300">
-              EUR
+              USD
             </span>
           </div>
           <div className="mt-0.5 truncate text-[12px] font-medium text-slate-200">ecom-platform</div>

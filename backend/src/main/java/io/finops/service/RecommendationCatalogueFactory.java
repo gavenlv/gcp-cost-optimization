@@ -46,7 +46,7 @@ public class RecommendationCatalogueFactory {
         Profile profile = profile(resource.ruleId());
         String title = title(resource);
         String description = resource.finding() + ". " + resource.recommendation()
-                + " Estimated saving: €" + Math.round(resource.potentialSavings()) + " per month.";
+                + " Estimated saving: $" + Math.round(resource.potentialSavings()) + " per month.";
 
         List<Recommendation.Evidence> evidence = new ArrayList<>();
         evidence.add(new Recommendation.Evidence("Environment", resource.environment()));
@@ -64,7 +64,7 @@ public class RecommendationCatalogueFactory {
         if (resource.lastActiveDays() != null) {
             evidence.add(new Recommendation.Evidence("Inactive for", resource.lastActiveDays() + " days"));
         }
-        evidence.add(new Recommendation.Evidence("Monthly cost", "€" + Math.round(resource.monthlyCost())));
+        evidence.add(new Recommendation.Evidence("Monthly cost", "$" + Math.round(resource.monthlyCost())));
         evidence.add(new Recommendation.Evidence("Configuration", resource.machineType()));
         evidence.add(new Recommendation.Evidence("Confidence", Math.round(profile.confidence() * 100) + "%"));
 
@@ -116,7 +116,7 @@ public class RecommendationCatalogueFactory {
                 "open",
                 "Purchase 1-year resource-based commitments for the on-demand baseline",
                 List.of(
-                        new Recommendation.Evidence("On-demand compute", "€1,960 / month"),
+                        new Recommendation.Evidence("On-demand compute", "$1,960 / month"),
                         new Recommendation.Evidence("Commitment discount", "37% (1-year)"),
                         new Recommendation.Evidence("Utilisation stability", "92% of daily peak for 90 days"),
                         new Recommendation.Evidence("Break-even", "6.4 months into a 12-month term")
@@ -145,7 +145,7 @@ public class RecommendationCatalogueFactory {
                 "open",
                 "Purchase 3-year Cloud SQL commitments for the production baseline",
                 List.of(
-                        new Recommendation.Evidence("Committed baseline", "€2,430 / month"),
+                        new Recommendation.Evidence("Committed baseline", "$2,430 / month"),
                         new Recommendation.Evidence("Commitment discount", "40% blended"),
                         new Recommendation.Evidence("Term", "36 months"),
                         new Recommendation.Evidence("Coverage after change", "78% of database spend")
@@ -174,7 +174,7 @@ public class RecommendationCatalogueFactory {
                 "open",
                 "Reserve a 100-slot baseline with autoscaling and enable BI Engine for dashboards",
                 List.of(
-                        new Recommendation.Evidence("On-demand analysis", "€9,500 / month"),
+                        new Recommendation.Evidence("On-demand analysis", "$9,500 / month"),
                         new Recommendation.Evidence("Query growth (QoQ)", "+38%"),
                         new Recommendation.Evidence("Slot utilisation", "baseline 42%, p95 310 slots"),
                         new Recommendation.Evidence("BI Engine", "would absorb 31% of scanned bytes")
@@ -233,7 +233,7 @@ public class RecommendationCatalogueFactory {
                 "Extend cache TTL for immutable media and pre-warm the top 2,000 SKUs",
                 List.of(
                         new Recommendation.Evidence("Cache hit ratio", "61% (target 88%)"),
-                        new Recommendation.Evidence("Origin egress", "€1,900 / month"),
+                        new Recommendation.Evidence("Origin egress", "$1,900 / month"),
                         new Recommendation.Evidence("User impact", "none — cached latency improves"),
                         new Recommendation.Evidence("Implementation", "CDN policy + cache headers")
                 ),
@@ -261,7 +261,7 @@ public class RecommendationCatalogueFactory {
                 "open",
                 "Purchase 1-year commitments for 60% of GKE worker capacity",
                 List.of(
-                        new Recommendation.Evidence("Pool spend", "€1,900 / month"),
+                        new Recommendation.Evidence("Pool spend", "$1,900 / month"),
                         new Recommendation.Evidence("Committed share", "60%"),
                         new Recommendation.Evidence("Discount", "37% (1-year)"),
                         new Recommendation.Evidence("Autoscaling headroom", "40% kept on-demand")

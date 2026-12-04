@@ -41,7 +41,7 @@ class AnalyticsServiceTest {
     void exposesFilterOptionsForTheWholeWarehouse() {
         AnalyticsService.FilterOptions options = analytics.options();
 
-        assertThat(options.currency()).isEqualTo("EUR");
+        assertThat(options.currency()).isEqualTo("USD");
         assertThat(options.minDate()).isEqualTo(Dataset.DATA_START);
         assertThat(options.maxDate()).isEqualTo(Dataset.DATA_END);
         assertThat(options.lineItems()).isEqualTo(dataset.records().size());

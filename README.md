@@ -2,7 +2,7 @@
 
 A production-shaped control plane for monitoring and continuously reducing Google Cloud spend.
 It is built for our topology: **eu-west2 (London) is the primary region, eu-west1 (Belgium) is the
-warm-standby / DR site**, all amounts in EUR and all UI copy in English.
+warm-standby / DR site**, all amounts in USD and all UI copy in English.
 
 The product answers four questions:
 
@@ -238,6 +238,44 @@ and namespace names are mapped to environment and use case by name, or explicitl
 keeps the previous snapshot, so the page stays populated. Without credentials the bundled
 deterministic cluster inventory is served instead.
 
+## Authentication: Application Default Credentials (ADC)
+
+ADC is the credential lookup convention used by every Google client library, so the same image
+runs locally and in the cluster without embedding keys. The clients try these sources in order:
+
+1. the service account JSON file referenced by `GOOGLE_APPLICATION_CREDENTIALS`;
+2. the local ADC file created by `gcloud auth application-default login`;
+3. the metadata server of the runtime (GCE, GKE, Cloud Run) — on GKE this is Workload Identity;
+4. the gcloud CLI user credentials, as a last resort for some libraries.
+
+| Command | Used by |
+| --- | --- |
+| `gcloud auth login` | the gcloud CLI only |
+| `gcloud auth application-default login` | this application (writes the ADC file) |
+| `gcloud auth application-default print-access-token` | verifies that ADC currently works |
+
+Local development needs step 1 or 2: run `gcloud auth application-default login` and point the
+billing settings at a reachable project. On GKE, step 3 supplies short-lived federated tokens, so
+no key file is stored in the cluster:
+
+```yaml
+serviceAccount:
+  annotations:
+    iam.gke.io/gcp-service-account: finops-api@my-platform-project.iam.gserviceaccount.com
+```
+
+The Google service account needs `roles/monitoring.viewer` on every scanned project, plus
+`roles/bigquery.jobUser` on the billing project and `roles/bigquery.dataViewer` on the export
+dataset once billing is live. Check the resolved source and any credential error without reading
+logs:
+
+```bash
+curl -s localhost:8080/api/data-source   # source, configuredSource, lastError
+curl -s localhost:8080/api/gke/status    # source, configuredSource, lastError
+```
+
+Both endpoints keep serving the previous snapshot when a pull fails, so a missing ADC never takes
+the UI down.
 
 ## API
 

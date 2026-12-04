@@ -20,26 +20,26 @@ import {
 } from '../lib/format';
 
 describe('format helpers', () => {
-  it('formats full and precise euro amounts', () => {
-    expect(money(1234)).toBe('€1,234');
-    expect(money(12.5, true)).toBe('€12.50');
+  it('formats full and precise US dollar amounts', () => {
+    expect(money(1234)).toBe('$1,234');
+    expect(money(12.5, true)).toBe('$12.50');
     expect(money(Number.NaN)).toBe('—');
     expect(money(Number.POSITIVE_INFINITY)).toBe('—');
   });
 
   it('compacts large amounts', () => {
-    expect(compactMoney(1_500_000)).toBe('€1.5M');
-    expect(compactMoney(12_000_000)).toBe('€12M');
-    expect(compactMoney(12_000)).toBe('€12k');
-    expect(compactMoney(1_500)).toBe('€1.5k');
-    expect(compactMoney(900)).toBe('€900');
+    expect(compactMoney(1_500_000)).toBe('$1.5M');
+    expect(compactMoney(12_000_000)).toBe('$12M');
+    expect(compactMoney(12_000)).toBe('$12k');
+    expect(compactMoney(1_500)).toBe('$1.5k');
+    expect(compactMoney(900)).toBe('$900');
     expect(compactMoney(Number.NaN)).toBe('—');
   });
 
   it('adds explicit signs', () => {
-    expect(signedMoney(50)).toBe('+€50');
-    expect(signedMoney(-50)).toBe('−€50');
-    expect(signedMoney(0)).toBe('€0');
+    expect(signedMoney(50)).toBe('+$50');
+    expect(signedMoney(-50)).toBe('−$50');
+    expect(signedMoney(0)).toBe('$0');
     expect(signedPercent(2.345)).toBe('+2.3%');
     expect(signedPercent(-2.345)).toBe('-2.3%');
   });

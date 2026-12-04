@@ -68,7 +68,7 @@ describe('application acceptance', () => {
 
     await screen.findByRole('heading', { level: 1, name: 'FinOps overview' });
     expect((await screen.findAllByText('Net spend')).length).toBeGreaterThan(0);
-    expect((await screen.findAllByText('€99,465')).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText('$99,465')).length).toBeGreaterThan(0);
 
     const exportLink = screen.getByRole('link', { name: /Export CSV/i });
     expect(exportLink).toHaveAttribute('href');

@@ -349,7 +349,7 @@ short-lived federated credentials; nothing secret is stored in Kubernetes.
 
 - **Latency.** Billing export is not streaming. Treat the last day as provisional and never
   page anyone from it. Use Budgets alerts for fast notification.
-- **Query cost.** BigQuery on-demand is about €6.25 per TiB scanned in the EU. The daily
+- **Query cost.** BigQuery on-demand is about $6.25 per TiB scanned. The daily
   aggregate is megabytes, so dashboard queries cost fractions of a cent. Set
   `maximum_bytes_billed` and require partition filters.
 - **Data residency.** Keep the billing dataset in the EU multi-region. Billing rows contain no

@@ -1,14 +1,14 @@
 import { differenceInCalendarDays, format, parseISO } from 'date-fns';
 
-const fullCurrency = new Intl.NumberFormat('en-GB', {
+const fullCurrency = new Intl.NumberFormat('en-US', {
   style: 'currency',
-  currency: 'EUR',
+  currency: 'USD',
   maximumFractionDigits: 0,
 });
 
-const preciseCurrency = new Intl.NumberFormat('en-GB', {
+const preciseCurrency = new Intl.NumberFormat('en-US', {
   style: 'currency',
-  currency: 'EUR',
+  currency: 'USD',
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
@@ -28,15 +28,15 @@ export function compactMoney(value: number): string {
   }
   const abs = Math.abs(value);
   if (abs >= 1_000_000) {
-    return `€${(value / 1_000_000).toFixed(abs >= 10_000_000 ? 0 : 1)}M`;
+    return `$${(value / 1_000_000).toFixed(abs >= 10_000_000 ? 0 : 1)}M`;
   }
   if (abs >= 10_000) {
-    return `€${(value / 1_000).toFixed(0)}k`;
+    return `$${(value / 1_000).toFixed(0)}k`;
   }
   if (abs >= 1_000) {
-    return `€${(value / 1_000).toFixed(1)}k`;
+    return `$${(value / 1_000).toFixed(1)}k`;
   }
-  return `€${Math.round(value)}`;
+  return `$${Math.round(value)}`;
 }
 
 export function signedMoney(value: number): string {

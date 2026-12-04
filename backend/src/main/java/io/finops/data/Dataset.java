@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
  * Billing BigQuery export, enriched with FinOps labels (project, environment,
  * usecase) and joined to a resource inventory.
  *
- * <p>Amounts are in EUR and the workload shape reflects our topology:
+ * <p>Amounts are in USD and the workload shape reflects our topology:
  * eu-west2 (London) is the primary region and eu-west1 (Belgium) is the DR site.</p>
  */
 @Component

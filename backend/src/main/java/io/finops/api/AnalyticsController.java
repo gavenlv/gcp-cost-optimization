@@ -102,7 +102,7 @@ public class AnalyticsController {
                 dataset.maxDate(),
                 analytics.options().lineItems(),
                 analytics.options().projects().size(),
-                "EUR"
+                "USD"
         );
     }
 

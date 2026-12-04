@@ -29,12 +29,12 @@ function rateValue(value: number): string {
     return '—';
   }
   if (value < 0.01) {
-    return `€${value.toFixed(6)}`;
+    return `$${value.toFixed(6)}`;
   }
   if (value < 1) {
-    return `€${value.toFixed(3)}`;
+    return `$${value.toFixed(3)}`;
   }
-  return `€${value.toFixed(2)}`;
+  return `$${value.toFixed(2)}`;
 }
 
 export default function PricingPage() {
@@ -193,7 +193,7 @@ export default function PricingPage() {
               </label>
               <div className="relative">
                 <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12px] text-slate-400">
-                  €
+                  $
                 </span>
                 <input
                   type="number"

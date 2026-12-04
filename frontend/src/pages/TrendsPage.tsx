@@ -163,7 +163,7 @@ export default function TrendsPage() {
           <Card>
             <CardHeader
               title="Spend composition"
-              subtitle={`${DIMENSIONS.find((item) => item.value === dimension)?.label} by ${granularity} · stacked net cost, EUR`}
+              subtitle={`${DIMENSIONS.find((item) => item.value === dimension)?.label} by ${granularity} · stacked net cost, USD`}
               actions={
                 <Segmented
                   value={chartKind}

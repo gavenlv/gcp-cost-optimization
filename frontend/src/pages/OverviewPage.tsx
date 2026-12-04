@@ -81,7 +81,7 @@ export default function OverviewPage() {
       <PageHeader
         eyebrow="Monitor"
         title="FinOps overview"
-        description={`${rangeLabel(filter.from, filter.to)} · ${meta.lineItems.toLocaleString('en-GB')} billing lines across ${meta.projects.length} projects and ${meta.environments.length} environments. Amounts net of credits, in EUR.`}
+        description={`${rangeLabel(filter.from, filter.to)} · ${meta.lineItems.toLocaleString('en-GB')} billing lines across ${meta.projects.length} projects and ${meta.environments.length} environments. Amounts net of credits, in USD.`}
         actions={
           <>
             <span className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1.5 text-[11px] text-slate-600">
@@ -159,7 +159,7 @@ export default function OverviewPage() {
         <Card className="xl:col-span-2">
           <CardHeader
             title="Net cost trend"
-            subtitle={`${rangeLabel(filter.from, filter.to)} · daily cost net of credits, EUR`}
+            subtitle={`${rangeLabel(filter.from, filter.to)} · daily cost net of credits, USD`}
             actions={
               <Segmented
                 value={trendView}

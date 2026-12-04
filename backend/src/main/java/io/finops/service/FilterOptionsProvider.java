@@ -49,7 +49,7 @@ public class FilterOptionsProvider {
             zones.add("regional");
         }
         return new AnalyticsService.FilterOptions(
-                "EUR",
+                "USD",
                 dataset.minDate(),
                 dataset.maxDate(),
                 dataset.records().size(),

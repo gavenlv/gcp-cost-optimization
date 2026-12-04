@@ -524,7 +524,7 @@ function RecordsTab({ filter, extra }: { filter: FilterState; extra: ExtraParams
                       {number(record.usage, 1)} {record.unit}
                     </td>
                     <td className="num whitespace-nowrap px-3 py-2 text-right text-[11px] text-slate-600">
-                      €{record.unitPrice.toFixed(6)}
+                      ${record.unitPrice.toFixed(6)}
                     </td>
                     <td className="num whitespace-nowrap px-3 py-2 text-right text-[11px] text-slate-500">
                       {record.credits > 0 ? `−${money(record.credits, true)}` : '—'}

@@ -42,7 +42,7 @@ class ApiAcceptanceTest {
         assertThat(response.statusCode()).isEqualTo(200);
         assertThat(response.headers().firstValue("content-type").orElse("")).contains("application/json");
         assertThat(response.body())
-                .contains("\"currency\":\"EUR\"")
+                .contains("\"currency\":\"USD\"")
                 .contains("\"deploymentRegions\"")
                 .contains("\"eu-west2\"")
                 .contains("\"availableMonths\"");
@@ -224,7 +224,7 @@ class ApiAcceptanceTest {
 
         assertThat(response.statusCode()).isEqualTo(200);
         assertThat(response.body())
-                .contains("\"currency\":\"EUR\"")
+                .contains("\"currency\":\"USD\"")
                 .contains("\"services\"")
                 .contains("Compute Engine");
     }
@@ -240,7 +240,7 @@ class ApiAcceptanceTest {
         assertThat(summary.body())
                 .contains("\"lineItems\"")
                 .contains("\"projects\":8")
-                .contains("\"currency\":\"EUR\"");
+                .contains("\"currency\":\"USD\"");
     }
 
     @Test

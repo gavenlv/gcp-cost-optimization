@@ -51,7 +51,7 @@ export default function GovernancePage() {
         actions={
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1.5 text-[11px] text-slate-600">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-            Guardrails enabled · 1.5× median · €120 floor
+            Guardrails enabled · 1.5× median · $120 floor
           </span>
         }
       />
@@ -255,7 +255,7 @@ export default function GovernancePage() {
         )}
         <div className="border-t border-line px-4 py-2.5 text-[10.5px] text-muted">
           Detection compares each day against the median of the previous 28 days per project and service. Spikes below
-          €120 or 1.5× the baseline are treated as noise. {number(meta.lineItems)} billing lines scanned.
+          $120 or 1.5× the baseline are treated as noise. {number(meta.lineItems)} billing lines scanned.
         </div>
       </Card>
 

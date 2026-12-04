@@ -4,7 +4,7 @@ import java.util.List;
 
 /**
  * Curated pricing reference for the services that dominate our bill.
- * Rates are indicative list prices in EUR, excluding VAT and negotiated discounts.
+ * Rates are indicative list prices in USD, excluding VAT and negotiated discounts.
  */
 public record PricingCatalog(
         String currency,

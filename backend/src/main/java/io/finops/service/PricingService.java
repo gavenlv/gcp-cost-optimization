@@ -7,7 +7,7 @@ import java.util.List;
 
 /**
  * Curated reference of how the services on our bill are charged, with indicative
- * eu-west2 (London, primary) and eu-west1 (Belgium, DR) list prices in EUR.
+ * eu-west2 (London, primary) and eu-west1 (Belgium, DR) list prices in USD.
  */
 @Service
 public class PricingService {
@@ -281,7 +281,7 @@ public class PricingService {
         );
 
         return new PricingCatalog(
-                "EUR",
+                "USD",
                 "2026-11-01",
                 "Indicative list prices for planning, excluding VAT, negotiated discounts and free-tier allowances. "
                         + "Always reconcile against the live Cloud Billing SKU catalogue before booking commitments.",

@@ -13,7 +13,7 @@ class PricingServiceTest {
     void exposesEurCatalogueWithBothDeploymentRegions() {
         PricingCatalog catalog = service.catalog();
 
-        assertThat(catalog.currency()).isEqualTo("EUR");
+        assertThat(catalog.currency()).isEqualTo("USD");
         assertThat(catalog.asOf()).isEqualTo("2026-11-01");
         assertThat(catalog.disclaimer()).isNotBlank();
         assertThat(catalog.regions())

@@ -144,14 +144,14 @@ export function ServiceDetailPanel({
           value={minCost}
           onChange={(event) => setMinCost(event.target.value)}
           inputMode="decimal"
-          placeholder="Min €/mo"
+          placeholder="Min $/mo"
           className="focus-ring h-8 w-[92px] rounded-lg border border-line bg-panel px-2 text-[12px] placeholder:text-faint"
         />
         <input
           value={maxCost}
           onChange={(event) => setMaxCost(event.target.value)}
           inputMode="decimal"
-          placeholder="Max €/mo"
+          placeholder="Max $/mo"
           className="focus-ring h-8 w-[92px] rounded-lg border border-line bg-panel px-2 text-[12px] placeholder:text-faint"
         />
         <Button variant="ghost" size="sm" onClick={reset}>
