@@ -419,3 +419,135 @@ export interface PricingCatalog {
   models: PricingModel[];
   services: PricingService[];
 }
+
+export interface GkeSummary {
+  source: string;
+  capturedAt: string;
+  nextScanAt: string | null;
+  scanIntervalSeconds: number;
+  windowMinutes: number;
+  pods: number;
+  nodes: number;
+  clusters: number;
+  namespaces: number;
+  idleNodes: number;
+  idlePods: number;
+  overProvisionedPods: number;
+  avgCpuUtilPct: number;
+  avgMemoryUtilPct: number;
+  requestedCpuUtilPct: number;
+  requestedMemoryUtilPct: number;
+  monthlyNodeCost: number;
+  monthlyPodCost: number;
+  wastedMonthlyCost: number;
+  topWasteUsecase: string;
+  topWasteUsecaseMonthlyCost: number;
+}
+
+export interface GkeGroup {
+  key: string;
+  label: string;
+  environment: string;
+  usecase: string;
+  projectId: string;
+  projectName: string;
+  cluster: string;
+  namespace: string;
+  pods: number;
+  nodes: number;
+  idlePods: number;
+  cpuCores: number;
+  memoryGb: number;
+  cpuRequestCores: number;
+  memoryRequestGb: number;
+  cpuUtilPct: number;
+  memoryUtilPct: number;
+  monthlyCost: number;
+  wastedMonthlyCost: number;
+}
+
+export interface GkeOverviewResponse {
+  summary: GkeSummary;
+  dimension: string;
+  groups: GkeGroup[];
+}
+
+export interface GkePod {
+  id: string;
+  name: string;
+  namespace: string;
+  cluster: string;
+  node: string;
+  nodePool: string;
+  projectId: string;
+  projectName: string;
+  environment: string;
+  usecase: string;
+  workload: string;
+  containers: number;
+  cpuCores: number;
+  memoryGb: number;
+  cpuRequestCores: number;
+  memoryRequestGb: number;
+  cpuUtilPct: number;
+  memoryUtilPct: number;
+  monthlyCost: number;
+  wastedMonthlyCost: number;
+  status: string;
+  finding: string | null;
+  recommendation: string | null;
+}
+
+export interface GkePodsResponse {
+  total: number;
+  items: GkePod[];
+}
+
+export interface GkeNode {
+  id: string;
+  name: string;
+  cluster: string;
+  nodePool: string;
+  projectId: string;
+  projectName: string;
+  environment: string;
+  zone: string;
+  machineType: string;
+  pods: number;
+  allocatableCpuCores: number;
+  allocatableMemoryGb: number;
+  cpuCores: number;
+  memoryGb: number;
+  cpuRequestCores: number;
+  memoryRequestGb: number;
+  cpuUtilPct: number;
+  memoryUtilPct: number;
+  requestPct: number;
+  monthlyCost: number;
+  wastedMonthlyCost: number;
+  idleReason: string;
+  idleDetail: string | null;
+  recommendation: string | null;
+}
+
+export interface GkeNodesResponse {
+  total: number;
+  idleNodes: number;
+  emptyNodes: number;
+  wastedMonthlyCost: number;
+  items: GkeNode[];
+}
+
+export interface GkeStatus {
+  source: string;
+  configuredSource: string;
+  enabled: boolean;
+  lastScan: string | null;
+  lastAttempt: string | null;
+  lastError: string | null;
+  durationMs: number;
+  scanIntervalSeconds: number;
+  windowMinutes: number;
+  pods: number;
+  nodes: number;
+}

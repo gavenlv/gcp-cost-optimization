@@ -4,6 +4,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import clsx from 'clsx';
 import {
   BarChart3,
+  Boxes,
   HardDrive,
   LayoutDashboard,
   Lightbulb,
@@ -37,6 +38,7 @@ const pageTitles: Record<string, string> = {
   '/recommendations': 'Recommendations',
   '/resources': 'Resource efficiency',
   '/inventory': 'Resource inventory',
+  '/kubernetes': 'Kubernetes efficiency',
   '/governance': 'Budgets & anomalies',
   '/pricing': 'Pricing models',
 };
@@ -92,6 +94,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       items: [
         { to: '/recommendations', label: 'Recommendations', icon: Lightbulb, badge: openCount },
         { to: '/resources', label: 'Resource efficiency', icon: Server },
+        { to: '/kubernetes', label: 'Kubernetes efficiency', icon: Boxes },
       ],
     },
     {

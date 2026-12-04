@@ -7,6 +7,10 @@ import type {
   BudgetsResponse,
   DataSourceStatus,
   FilterState,
+  GkeNodesResponse,
+  GkeOverviewResponse,
+  GkePodsResponse,
+  GkeStatus,
   Meta,
   Overview,
   PricingCatalog,
@@ -179,4 +183,45 @@ export function usePricing() {
     queryFn: () => request<PricingCatalog>('/pricing'),
     staleTime: Number.POSITIVE_INFINITY,
   });
+}
+
+export function useGkeOverview(params: URLSearchParams) {
+  return useQuery({
+    queryKey: queryKeys.gkeOverview(params.toString()),
+    queryFn: () => request<GkeOverviewResponse>('/gke/overview', params),
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useGkePods(params: URLSearchParams, enabled = true) {
+  return useQuery({
+    queryKey: queryKeys.gkePods(params.toString()),
+    queryFn: () => request<GkePodsResponse>('/gke/pods', params),
+    placeholderData: keepPreviousData,
+    enabled,
+  });
+}
+
+export function useGkeNodes(params: URLSearchParams) {
+  return useQuery({
+    queryKey: queryKeys.gkeNodes(params.toString()),
+    queryFn: () => request<GkeNodesResponse>('/gke/nodes', params),
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useGkeStatus() {
+  return useQuery({
+    queryKey: queryKeys.gkeStatus,
+    queryFn: () => request<GkeStatus>('/gke/status'),
+    refetchInterval: 60_000,
+  });
+}
+
+export async function refreshGkeScan(): Promise<GkeStatus> {
+  const response = await fetch(`${API_BASE}/gke/refresh`, { method: 'POST' });
+  if (!response.ok) {
+    throw new Error(`Could not start the GKE scan (${response.status})`);
+  }
+  return (await response.json()) as GkeStatus;
 }

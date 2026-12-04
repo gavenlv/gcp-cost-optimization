@@ -10,6 +10,7 @@ import TrendsPage from './pages/TrendsPage';
 import RecommendationsPage from './pages/RecommendationsPage';
 import ResourcesPage from './pages/ResourcesPage';
 import InventoryPage from './pages/InventoryPage';
+import KubernetesPage from './pages/KubernetesPage';
 import GovernancePage from './pages/GovernancePage';
 import PricingPage from './pages/PricingPage';
 
@@ -66,6 +67,7 @@ export default function App() {
           <Route path="/recommendations" element={<RecommendationsPage />} />
           <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/inventory" element={<InventoryPage />} />
+          <Route path="/kubernetes" element={<KubernetesPage />} />
           <Route path="/governance" element={<GovernancePage />} />
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="*" element={<Navigate to="/overview" replace />} />

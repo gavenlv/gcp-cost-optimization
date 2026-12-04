@@ -1,0 +1,13 @@
+{
+  "source": "synthetic",
+  "configuredSource": "synthetic",
+  "enabled": false,
+  "lastScan": "2026-11-30T18:10:00Z",
+  "lastAttempt": "2026-11-30T18:10:00Z",
+  "lastError": null,
+  "durationMs": 42,
+  "scanIntervalSeconds": 3600,
+  "windowMinutes": 60,
+  "pods": 35,
+  "nodes": 27
+}

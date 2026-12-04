@@ -16,4 +16,8 @@ export const queryKeys = {
   anomalies: (params: string) => ['anomalies', params] as const,
   budgets: (month?: string) => ['budgets', month ?? 'current'] as const,
   pricing: ['pricing'] as const,
+  gkeOverview: (params: string) => ['gke-overview', params] as const,
+  gkePods: (params: string) => ['gke-pods', params] as const,
+  gkeNodes: (params: string) => ['gke-nodes', params] as const,
+  gkeStatus: ['gke-status'] as const,
 };

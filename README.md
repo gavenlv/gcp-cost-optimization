@@ -23,6 +23,7 @@ The product answers four questions:
 | `/recommendations` | Ranked optimisation backlog with an evidence drawer, accept / implement / dismiss workflow |
 | `/resources` | Idle, unattached and under-utilised inventory with utilisation bars and savings |
 | `/inventory` | Compute Engine, Cloud Storage, Cloud SQL and Cloud Logging footprint with size by service and project |
+| `/kubernetes` | GKE pod and node telemetry: average CPU/memory per pod, waste by use case/environment, and why node capacity is idle |
 | `/governance` | Monthly budget envelopes, burn-rate projection and anomaly investigation |
 | `/pricing` | Charging model, commitment terms and rate card for 24 services, plus a commitment calculator |
 
@@ -143,6 +144,47 @@ helm lint ./helm/gcp-finops -f helm/gcp-finops/values-prod.yaml
 helm template finops ./helm/gcp-finops -f helm/gcp-finops/values-prod.yaml
 ```
 
+### Enable live ingestion in the cluster
+
+`values.yaml` ships with `live.enabled: false`, so the chart renders without cloud access.
+`values-prod.yaml` turns on the Cloud Monitoring pull for every GKE pod and node
+(`FINOPS_GKE_SOURCE=monitoring`, `FINOPS_GKE_PROJECT_IDS`, hourly scan). Replace the
+`REPLACE_PROJECT` placeholders with the billing project and the projects whose GKE clusters should
+be scanned, then run the deploy command below.
+
+Billing stays on the bundled dataset until the Cloud Billing detailed export exists: enable
+**Billing → Billing export → BigQuery export** (EU multi-region only), create
+`v_billing_normalized` and `agg_daily` from [docs/real-gcp-data.md](docs/real-gcp-data.md), then set
+`live.billing.enabled: true`. Flipping it earlier only produces a failed pull, which keeps the
+previous snapshot and shows the error on `/api/data-source`.
+
+The Google service account needs:
+
+- `roles/bigquery.dataViewer` on the billing export dataset and `roles/bigquery.jobUser` on the
+  billing project (only when `live.billing.enabled` is true);
+- `roles/monitoring.viewer` on every scanned project.
+
+```bash
+helm upgrade --install finops ./helm/gcp-finops \
+  --namespace finops --create-namespace \
+  -f helm/gcp-finops/values-prod.yaml \
+  --set live.gke.projectIds={$PROJECT,$DATA_PROJECT} \
+  --set serviceAccount.annotations.iam\.gke\.io/gcp-service-account=finops-api@$PROJECT.iam.gserviceaccount.com \
+  --set image.repository=europe-west2-docker.pkg.dev/$PROJECT/finops/gcp-finops \
+  --set image.tag=1.0.0
+```
+
+After the export and aggregate table exist, add
+`--set live.billing.enabled=true --set live.billing.projectId=$PROJECT`.
+
+Verify the pods picked the live sources up:
+
+```bash
+kubectl -n finops port-forward svc/finops 8080:80
+curl -s localhost:8080/api/data-source   # source=bigquery once billing is enabled
+curl -s localhost:8080/api/gke/status     # source=monitoring, lastError=null
+```
+
 ## Real GCP data
 
 The bundled dataset is synthetic so the product runs without credentials. The live path is
@@ -172,6 +214,31 @@ This works without extra credentials for both synthetic mode and the live BigQue
 To create the export, normalized view, daily aggregate and the optional resource snapshot, follow
 [docs/real-gcp-data.md](docs/real-gcp-data.md). The API shape and every screen stay unchanged.
 
+## GKE telemetry
+
+Nothing is imported by hand. Costs come from the Cloud Billing export pull and Kubernetes
+telemetry comes from the Cloud Monitoring API: `kubernetes.io/container/cpu/core_usage_time`,
+`.../memory/used_bytes`, `.../cpu/request_cores`, `.../memory/request_bytes` and the node
+`allocatable_cores` / `allocatable_bytes` series. The scan runs hourly by default, averages the
+configured window, attributes each pod's cost from its reserved share of the node and explains why
+the rest of the node is idle (empty node, reserved-but-unused requests, fragmented capacity,
+GPU-bound, low utilisation).
+
+```bash
+java -jar target/gcp-cost-optimization-1.0.0.jar \
+  --finops.gke.source=monitoring \
+  --finops.gke.project-ids=my-platform-project,my-data-project \
+  --finops.gke.scan-interval-seconds=3600 \
+  --finops.gke.window-minutes=60
+```
+
+Grant the runtime service account `roles/monitoring.viewer` on every observed project. Cluster
+and namespace names are mapped to environment and use case by name, or explicitly with
+`finops.gke.labels.cluster-environments` and `finops.gke.labels.namespace-usecases`. A failed pull
+keeps the previous snapshot, so the page stays populated. Without credentials the bundled
+deterministic cluster inventory is served instead.
+
+
 ## API
 
 | Method | Path | Description |
@@ -191,6 +258,11 @@ To create the export, normalized view, daily aggregate and the optional resource
 | GET | `/api/pricing` | Pricing models, services, rate cards, regions |
 | GET | `/api/data-source` | Active source, last pull, line count, duration, last error |
 | POST | `/api/data-source/refresh` | Pull the billing snapshot now |
+| GET | `/api/gke/overview` | Pod and node KPIs plus waste grouped by `dimension` (`usecase`, `environment`, `project`, `cluster`, `namespace`) |
+| GET | `/api/gke/pods` | Pod-level drill-down with CPU/memory requests, utilisation, cost attribution and findings |
+| GET | `/api/gke/nodes` | Node utilisation, allocatable capacity, idle reason and reclaimable cost |
+| GET | `/api/gke/status` | Scan source, last scan, interval, window, pod/node counts and last error |
+| POST | `/api/gke/refresh` | Run the pod and node scan now |
 
 Shared query parameters: `from`, `to`, repeated `project`, `env`, `usecase`, `service`,
 `sku`, `region`, `zone`, `pricingModel`, plus `q` for free text.

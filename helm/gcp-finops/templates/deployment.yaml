@@ -59,10 +59,32 @@ spec:
             - name: http
               containerPort: 8080
               protocol: TCP
-          {{- with .Values.env }}
           env:
+            {{- if and .Values.live.enabled .Values.live.billing.enabled }}
+            - name: FINOPS_BILLING_SOURCE
+              value: {{ .Values.live.billing.source | quote }}
+            - name: FINOPS_BILLING_GCP_PROJECT_ID
+              value: {{ .Values.live.billing.projectId | quote }}
+            - name: FINOPS_BILLING_GCP_DATASET
+              value: {{ .Values.live.billing.dataset | quote }}
+            - name: FINOPS_BILLING_GCP_TABLE
+              value: {{ .Values.live.billing.table | quote }}
+            - name: FINOPS_BILLING_REFRESH_INTERVAL_SECONDS
+              value: {{ .Values.live.billing.refreshIntervalSeconds | quote }}
+            {{- end }}
+            {{- if and .Values.live.enabled .Values.live.gke.enabled }}
+            - name: FINOPS_GKE_SOURCE
+              value: {{ .Values.live.gke.source | quote }}
+            - name: FINOPS_GKE_PROJECT_IDS
+              value: {{ join "," .Values.live.gke.projectIds | quote }}
+            - name: FINOPS_GKE_SCAN_INTERVAL_SECONDS
+              value: {{ .Values.live.gke.scanIntervalSeconds | quote }}
+            - name: FINOPS_GKE_WINDOW_MINUTES
+              value: {{ .Values.live.gke.windowMinutes | quote }}
+            {{- end }}
+            {{- with .Values.env }}
             {{- toYaml . | nindent 12 }}
-          {{- end }}
+            {{- end }}
           {{- if .Values.probes.startup.enabled }}
           startupProbe:
             httpGet:

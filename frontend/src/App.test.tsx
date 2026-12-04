@@ -30,6 +30,7 @@ describe('application acceptance', () => {
     ['/recommendations', 'Recommendations'],
     ['/resources', 'Resource efficiency'],
     ['/inventory', 'Resource inventory'],
+    ['/kubernetes', 'Kubernetes efficiency'],
     ['/governance', 'Budgets & anomalies'],
     ['/pricing', 'Pricing models'],
   ];

@@ -113,6 +113,28 @@ topologySpread:
 #   value: "300"
 env: []
 
+# Live GCP ingestion. Disabled by default so the chart renders without any
+# cloud access; an environment overlay turns it on and the pod pulls spend from
+# the Cloud Billing BigQuery export and GKE telemetry from Cloud Monitoring.
+live:
+  enabled: false
+  billing:
+    # Turn on only after the Cloud Billing detailed export exists and finops.agg_daily
+    # has been materialised; otherwise the pull fails and the synthetic data is served.
+    enabled: false
+    source: bigquery
+    projectId: REPLACE_PROJECT
+    dataset: finops
+    table: agg_daily
+    refreshIntervalSeconds: "300"
+  gke:
+    # Cloud Monitoring scan of every pod and node; needs roles/monitoring.viewer.
+    enabled: true
+    source: monitoring
+    projectIds: []
+    scanIntervalSeconds: "3600"
+    windowMinutes: "60"
+
 nodeSelector: {}
 tolerations: []
 affinity: {}

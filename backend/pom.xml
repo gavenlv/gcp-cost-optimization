@@ -21,6 +21,7 @@
         <java.version>25</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <google-cloud-bigquery.version>2.77.0</google-cloud-bigquery.version>
+        <google-cloud-monitoring.version>3.69.0</google-cloud-monitoring.version>
         <jacoco.version>0.8.14</jacoco.version>
     </properties>
 
@@ -33,6 +34,11 @@
             <groupId>com.google.cloud</groupId>
             <artifactId>google-cloud-bigquery</artifactId>
             <version>${google-cloud-bigquery.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.cloud</groupId>
+            <artifactId>google-cloud-monitoring</artifactId>
+            <version>${google-cloud-monitoring.version}</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>

@@ -46,3 +46,24 @@ topologySpread:
 serviceAccount:
   annotations:
     iam.gke.io/gcp-service-account: finops-api@REPLACE_PROJECT.iam.gserviceaccount.com
+
+# Live ingestion for production. GKE telemetry is pulled from Cloud Monitoring on
+# the hourly scan; billing stays on the bundled dataset until the Cloud Billing
+# detailed export exists and finops.agg_daily is materialised, then flip
+# live.billing.enabled to true.
+live:
+  enabled: true
+  billing:
+    enabled: false
+    source: bigquery
+    projectId: REPLACE_PROJECT
+    dataset: finops
+    table: agg_daily
+    refreshIntervalSeconds: "300"
+  gke:
+    enabled: true
+    source: monitoring
+    projectIds:
+      - REPLACE_PROJECT
+    scanIntervalSeconds: "3600"
+    windowMinutes: "60"

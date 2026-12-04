@@ -30,3 +30,24 @@ finops:
       resource-table: ${FINOPS_BILLING_GCP_RESOURCE_TABLE:resource_snapshot}
       max-bytes-billed: ${FINOPS_BILLING_GCP_MAX_BYTES_BILLED:500000000}
       lookback-days: ${FINOPS_BILLING_GCP_LOOKBACK_DAYS:400}
+  gke:
+    # synthetic = deterministic warehouse, monitoring = Cloud Monitoring API scan
+    source: ${FINOPS_GKE_SOURCE:synthetic}
+    # every hour: average CPU/memory per pod and per node over the window below
+    scan-interval-seconds: ${FINOPS_GKE_SCAN_INTERVAL_SECONDS:3600}
+    window-minutes: ${FINOPS_GKE_WINDOW_MINUTES:60}
+    project-ids: ${FINOPS_GKE_PROJECT_IDS:}
+    labels:
+      # Optional explicit mapping when cluster and namespace names do not encode
+      # the environment / use case, e.g. {gke-ecom-prod-euwest2: production}
+      cluster-environments: {}
+      namespace-usecases: {}
+    pricing:
+      e2-core-hour: ${FINOPS_GKE_E2_CORE_HOUR:0.0214}
+      e2-ram-gb-hour: ${FINOPS_GKE_E2_RAM_GB_HOUR:0.0028}
+      n2-core-hour: ${FINOPS_GKE_N2_CORE_HOUR:0.0381}
+      n2-ram-gb-hour: ${FINOPS_GKE_N2_RAM_GB_HOUR:0.0051}
+      c3-core-hour: ${FINOPS_GKE_C3_CORE_HOUR:0.0415}
+      c3-ram-gb-hour: ${FINOPS_GKE_C3_RAM_GB_HOUR:0.0055}
+      gpu-monthly: ${FINOPS_GKE_GPU_MONTHLY:1200}
+      hours-per-month: ${FINOPS_GKE_HOURS_PER_MONTH:730}

@@ -12,6 +12,10 @@ import anomalies from './fixtures/anomalies.json';
 import budgets from './fixtures/budgets.json';
 import pricing from './fixtures/pricing.json';
 import dataSource from './fixtures/data-source.json';
+import gkeOverview from './fixtures/gke-overview.json';
+import gkePods from './fixtures/gke-pods.json';
+import gkeNodes from './fixtures/gke-nodes.json';
+import gkeStatus from './fixtures/gke-status.json';
 
 export const API = 'http://localhost/api';
 
@@ -34,4 +38,9 @@ export const handlers = [
   http.get(`${API}/pricing`, () => HttpResponse.json(pricing)),
   http.get(`${API}/data-source`, () => HttpResponse.json(dataSource)),
   http.post(`${API}/data-source/refresh`, () => HttpResponse.json(dataSource)),
+  http.get(`${API}/gke/overview`, () => HttpResponse.json(gkeOverview)),
+  http.get(`${API}/gke/pods`, () => HttpResponse.json(gkePods)),
+  http.get(`${API}/gke/nodes`, () => HttpResponse.json(gkeNodes)),
+  http.get(`${API}/gke/status`, () => HttpResponse.json(gkeStatus)),
+  http.post(`${API}/gke/refresh`, () => HttpResponse.json(gkeStatus)),
 ];
